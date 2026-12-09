@@ -21,7 +21,10 @@
                 "theme-panel.js",
                 "theme-settings.js"
             ],
-            "css": ["styles.css"],
+            "css": [
+                "styles.css",
+                "conversation-styles.css"
+            ],
             "run_at": "document_idle"
         }
     ]
