@@ -233,3 +233,92 @@ html.ascii-adaptive [data-code-block="true"] .cm-cursor {
     border-left-color: var(--ascii-accent) !important;
 }
 
+/* Integracion visual avanzada - v0.3.0 */
+
+/* Boton de voz y acciones principales */
+
+html.ascii-adaptive button[data-composer-voice-start="true"],
+html.ascii-adaptive button.bg-composer-primary {
+
+    background-color: var(--ascii-accent) !important;
+
+    color: var(--ascii-chrome) !important;
+
+    border-color: var(--ascii-accent) !important;
+
+    transition: background-color 0.25s ease;
+}
+
+/* Iconos de los botones principales */
+
+html.ascii-adaptive button[data-composer-voice-start="true"] svg,
+html.ascii-adaptive button.bg-composer-primary svg {
+
+    color: var(--ascii-chrome) !important;
+}
+
+/* Efecto hover */
+
+html.ascii-adaptive button[data-composer-voice-start="true"]:hover,
+html.ascii-adaptive button.bg-composer-primary:hover {
+
+    filter: brightness(1.15);
+}
+
+/* Contenedor completo de la barra lateral */
+
+html.ascii-adaptive [data-sidebar-navigation-root="true"] {
+
+    background-color: color-mix(
+        in srgb,
+        var(--ascii-chrome)
+        var(--ascii-glass-opacity, 65%),
+        transparent
+    ) !important;
+
+    color: var(--ascii-fg) !important;
+
+    border-color: var(--ascii-border) !important;
+}
+
+/* Fondo exterior de la barra lateral */
+
+html.ascii-adaptive .bg-surface:has(
+    [data-sidebar-navigation-root="true"]
+) {
+
+    background-color: var(--ascii-chrome) !important;
+}
+
+/* Cabecera y pie de la barra lateral */
+
+html.ascii-adaptive
+[data-sidebar-navigation-root="true"] .h-toolbar {
+
+    background-color: var(--ascii-chrome) !important;
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Seccion del perfil */
+
+html.ascii-adaptive
+[data-sidebar-navigation-root="true"]
+div.h-toolbar:has([data-profile-label-with-subtitle]) {
+
+    background-color: var(--ascii-chrome) !important;
+}
+
+/* Titulo de la conversacion */
+
+html.ascii-adaptive .conversation-header-control {
+
+    color: var(--ascii-fg) !important;
+
+    border-color: transparent !important;
+}
+
+html.ascii-adaptive .conversation-header-control:hover {
+
+    background-color: var(--ascii-card) !important;
+}
