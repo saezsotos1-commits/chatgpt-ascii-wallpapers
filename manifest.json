@@ -12,19 +12,17 @@
     "content_scripts": [
         {
             "matches": ["https://chatgpt.com/*"],
-            
-             "js": [
-                   "wallpaper-scenes.js",
-                   "antigravity-scenes.js",
-                   "antigravity-themes.js",
-                   "content.js",
-                   "theme-styles.js",
-                   "theme-panel.js"
-                 ],
-                 
-"css": ["styles.css"],
-"run_at": "document_idle"
-
+            "js": [
+                "wallpaper-scenes.js",
+                "antigravity-scenes.js",
+                "antigravity-themes.js",
+                "content.js",
+                "theme-styles.js",
+                "theme-panel.js",
+                "theme-settings.js"
+            ],
+            "css": ["styles.css"],
+            "run_at": "document_idle"
         }
     ]
 }
