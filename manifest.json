@@ -16,7 +16,8 @@
                  "wallpaper-scenes.js",
                   "antigravity-scenes.js",
                   "antigravity-themes.js",
-                  "content.js"
+                  "content.js",
+                  "theme-panel.js"
             ],
             "css": ["styles.css"],
             "run_at": "document_idle"
