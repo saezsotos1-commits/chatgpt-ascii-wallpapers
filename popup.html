@@ -13,7 +13,7 @@
         }
 
         body {
-            width: 310px;
+            width: 320px;
             margin: 0;
             padding: 20px;
             background: #101319;
@@ -22,15 +22,29 @@
             color-scheme: dark;
         }
 
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
         h1 {
             font-size: 21px;
             margin: 0 0 6px;
         }
 
+        .version {
+            color: #a5b4fc;
+            font-size: 10px;
+            padding: 5px 8px;
+            border: 1px solid #363b45;
+            border-radius: 5px;
+        }
+
         .subtitle {
             font-size: 10px;
             color: #8b93a5;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             margin-bottom: 20px;
         }
 
@@ -51,27 +65,38 @@
 
         select {
             width: 100%;
-            padding: 10px;
+            padding: 11px;
             background: #1b2029;
             border: 1px solid #363b45;
             color: #eeeeee;
             border-radius: 7px;
             margin-top: 8px;
+            cursor: pointer;
+        }
+
+        optgroup {
+            color: #a5b4fc;
+            font-weight: bold;
+        }
+
+        option {
+            color: #eeeeee;
+            font-weight: normal;
         }
 
         input[type="range"] {
             width: 100%;
-            accent-color: #94b7f8;
+            accent-color: #a5b4fc;
             cursor: pointer;
         }
 
         input[type="checkbox"] {
-            accent-color: #94b7f8;
+            accent-color: #a5b4fc;
             cursor: pointer;
         }
 
         .value {
-            color: #94b7f8;
+            color: #a5b4fc;
             font-size: 12px;
         }
 
@@ -81,7 +106,18 @@
             gap: 8px;
             padding: 12px;
             background: #1b2029;
+            border: 1px solid #292f3a;
+            border-radius: 8px;
+        }
+
+        .info {
+            padding: 10px;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #a1a8b8;
+            background: #171b23;
             border-radius: 7px;
+            margin-bottom: 18px;
         }
 
         button {
@@ -92,6 +128,7 @@
             color: #eeeeee;
             border-radius: 7px;
             cursor: pointer;
+            transition: background 0.2s;
         }
 
         button:hover {
@@ -106,16 +143,28 @@
 
         footer {
             text-align: center;
-            color: #777f90;
+            color: #858d9e;
             font-size: 10px;
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: #a5b4fc;
+            text-decoration: none;
         }
     </style>
 </head>
 
 <body>
 
-    <h1>ASCII Wallpapers</h1>
-    <div class="subtitle">CHATGPT CUSTOMIZATION</div>
+    <div class="header">
+        <h1>ASCII Wallpapers</h1>
+        <span class="version">v0.2.0</span>
+    </div>
+
+    <div class="subtitle">
+        PERSONALIZE YOUR CHATGPT
+    </div>
 
     <div class="control toggle">
         <input type="checkbox" id="enabled" checked>
@@ -126,9 +175,24 @@
         <label for="theme">Tema visual</label>
 
         <select id="theme">
-            <option value="galaxy">Spiral Galaxy</option>
-            <option value="matrix">Digital Rain</option>
-            <option value="aurora">Aurora</option>
+
+            <optgroup label="Antigravity Originals">
+                <option value="agy-jelly">Jellyfish</option>
+                <option value="agy-koi">Koi Pond</option>
+                <option value="agy-retro">Retro Sunset</option>
+                <option value="agy-galaxy">Spiral Galaxy HD</option>
+                <option value="agy-blackhole">Black Hole</option>
+                <option value="agy-catnap">Starry Catnap</option>
+                <option value="agy-rain">Night Rain</option>
+                <option value="agy-neon">Neon Alley</option>
+            </optgroup>
+
+            <optgroup label="Classic Wallpapers">
+                <option value="galaxy">Spiral Galaxy</option>
+                <option value="matrix">Digital Rain</option>
+                <option value="aurora">Aurora</option>
+            </optgroup>
+
         </select>
     </div>
 
@@ -154,7 +218,7 @@
 
     <div class="control">
         <div class="control-header">
-            <label for="fontSize">Tamano de caracteres</label>
+            <label for="fontSize">Tamaño de caracteres</label>
             <span class="value" id="fontSizeValue">12px</span>
         </div>
 
@@ -162,17 +226,33 @@
                min="8" max="24" value="12">
     </div>
 
+    <div class="info">
+        Los fondos originales de Antigravity se renderizan
+        directamente en tu navegador.
+    </div>
+
     <button id="reset">
-        Restablecer configuracion
+        Restablecer configuración
     </button>
 
     <hr>
 
     <footer>
-        ASCII Wallpapers - Version 0.1.0
+        ChatGPT ASCII Wallpapers v0.2.0
+        <br>
+        Motor original:
+        <a href="https://github.com/erlttt0/antigravity-ascii-wallpapers"
+           target="_blank" rel="noopener noreferrer">
+            Antigravity ASCII Wallpapers
+        </a>
+        <br>
+        MIT License
     </footer>
 
+   
+    <script src="antigravity-themes.js"></script>
     <script src="popup.js"></script>
 
 </body>
 </html>
+

@@ -1,6 +1,8 @@
 
 // ChatGPT ASCII Wallpapers
-// Integracion con ChatGPT - Version 0.1.0
+// Version 0.2.0
+// Integracion del motor original de Antigravity.
+// Licencia original: LICENSE-ANTIGRAVITY
 
 (() => {
     "use strict";
@@ -26,6 +28,8 @@
     let time = 0;
     let lastFrame = 0;
 
+    // Ajustar el fondo al tamaño de la pantalla
+
     function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
@@ -33,6 +37,8 @@
 
     window.addEventListener("resize", resize);
     resize();
+
+    // Actualizar preferencias
 
     function updateSettings() {
         canvas.style.display =
@@ -61,21 +67,12 @@
         updateSettings();
     });
 
-    function draw(timestamp) {
-        requestAnimationFrame(draw);
+    // Motor original de nuestra extension
 
-        if (!settings.enabled || document.hidden) return;
-
-        // Limitar la animacion a 30 FPS
-        if (timestamp - lastFrame < 33) return;
-
-        lastFrame = timestamp;
-        time += 0.05 * settings.speed;
-
-        const width = canvas.width;
-        const height = canvas.height;
+    function drawClassic(width, height) {
 
         ctx.clearRect(0, 0, width, height);
+
         ctx.font = `${settings.fontSize}px monospace`;
 
         const stepX = settings.fontSize * 0.65;
@@ -86,6 +83,7 @@
             WallpaperScenes.galaxy;
 
         for (let y = 0; y < height; y += stepY) {
+
             for (let x = 0; x < width; x += stepX) {
 
                 let nx = (x - width / 2) / (height / 2);
@@ -116,6 +114,89 @@
 
                 ctx.fillText(characters[index], x, y);
             }
+        }
+    }
+
+    // Motor original de Antigravity
+
+    function drawAntigravity(width, height, theme) {
+
+        let scale = "normal";
+
+        if (settings.fontSize <= 11) {
+            scale = "fine";
+        }
+
+        if (settings.fontSize >= 17) {
+            scale = "chunky";
+        }
+
+        drawAsciiScene(
+            ctx,
+            width,
+            height,
+            theme,
+            time,
+            settings.intensity,
+            undefined,
+            {
+                glyphs: "ascii",
+                scale: scale,
+                energy: 0,
+                pulse: 0
+            }
+        );
+    }
+
+    // Bucle principal de animacion
+
+    function draw(timestamp) {
+
+        requestAnimationFrame(draw);
+
+        if (!settings.enabled || document.hidden) {
+            lastFrame = 0;
+            return;
+        }
+
+        if (window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) return;
+
+        // Limitar a aproximadamente 30 FPS
+
+        if (lastFrame && timestamp - lastFrame < 33) return;
+
+        const delta = lastFrame
+            ? Math.min((timestamp - lastFrame) / 1000, 0.1)
+            : 0;
+
+        lastFrame = timestamp;
+
+        time += delta * settings.speed;
+
+        const width = canvas.width;
+        const height = canvas.height;
+
+        if (width <= 0 || height <= 0) return;
+
+        // Seleccionar el motor correspondiente
+
+        const originalTheme =
+            AntigravityThemes[settings.theme];
+
+        if (originalTheme) {
+
+            drawAntigravity(
+                width,
+                height,
+                originalTheme
+            );
+
+        } else {
+
+            drawClassic(width, height);
+
         }
     }
 
