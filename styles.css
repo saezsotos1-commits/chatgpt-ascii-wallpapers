@@ -1,0 +1,60 @@
+
+/* ChatGPT ASCII Wallpapers */
+/* Estilos visuales - Version 0.1.0 */
+
+/* Fondo ASCII animado */
+
+#ascii-wallpaper {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none !important;
+    z-index: 0;
+}
+
+/* Fondo general */
+
+html.ascii-wallpaper-enabled body {
+    background-color: #080b12 !important;
+}
+
+/* Interfaz principal */
+
+html.ascii-wallpaper-enabled #root {
+    position: relative;
+    z-index: 1;
+    background-color: transparent !important;
+}
+
+html.ascii-wallpaper-enabled main {
+    background-color: transparent !important;
+}
+
+/* Contenedores de ChatGPT */
+
+html.ascii-wallpaper-enabled .bg-token-main-surface-primary {
+    background-color: transparent !important;
+}
+
+/* Barra lateral */
+
+html.ascii-wallpaper-enabled .bg-token-sidebar-surface-primary {
+    background-color: rgba(10, 13, 20, 0.88) !important;
+    backdrop-filter: blur(12px);
+}
+
+/* Cuadro de escritura */
+
+html.ascii-wallpaper-enabled #prompt-textarea {
+    color: #f1f1f1 !important;
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    #ascii-wallpaper {
+        display: none !important;
+    }
+}
