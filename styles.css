@@ -1,8 +1,8 @@
 
 /* ChatGPT ASCII Wallpapers */
-/* Estilos visuales - Version 0.1.0 */
+/* Version 0.3.0 */
 
-/* Fondo ASCII animado */
+/* Fondo animado */
 
 #ascii-wallpaper {
     position: fixed !important;
@@ -20,8 +20,6 @@ html.ascii-wallpaper-enabled body {
     background-color: #080b12 !important;
 }
 
-/* Interfaz principal */
-
 html.ascii-wallpaper-enabled #root {
     position: relative;
     z-index: 1;
@@ -32,23 +30,104 @@ html.ascii-wallpaper-enabled main {
     background-color: transparent !important;
 }
 
-/* Contenedores de ChatGPT */
-
 html.ascii-wallpaper-enabled .bg-token-main-surface-primary {
     background-color: transparent !important;
 }
 
+/* Colores adaptativos */
+
+html.ascii-adaptive,
+html.ascii-adaptive body,
+html.ascii-adaptive .dark {
+
+    --main-surface-primary: transparent !important;
+
+    --main-surface-secondary:
+        var(--ascii-panel) !important;
+
+    --main-surface-tertiary:
+        var(--ascii-card) !important;
+
+    --sidebar-surface-primary:
+        var(--ascii-chrome) !important;
+
+    --sidebar-surface-secondary:
+        var(--ascii-panel) !important;
+
+    --sidebar-surface-tertiary:
+        var(--ascii-card) !important;
+
+    --text-primary:
+        var(--ascii-fg) !important;
+
+    --text-secondary:
+        var(--ascii-muted) !important;
+
+    --border-light:
+        var(--ascii-border) !important;
+
+    --border-medium:
+        var(--ascii-border) !important;
+}
+
 /* Barra lateral */
 
-html.ascii-wallpaper-enabled .bg-token-sidebar-surface-primary {
-    background-color: rgba(10, 13, 20, 0.88) !important;
-    backdrop-filter: blur(12px);
+html.ascii-adaptive #stage-slideover-sidebar,
+html.ascii-adaptive #stage-sidebar,
+html.ascii-adaptive .bg-token-sidebar-surface-primary {
+
+    background-color: var(--ascii-chrome) !important;
+
+    border-color: var(--ascii-border) !important;
+
+    color: var(--ascii-fg) !important;
+
+    transition: background-color 0.3s ease;
+}
+
+/* Elementos secundarios de la interfaz */
+
+html.ascii-adaptive .bg-token-main-surface-secondary {
+    background-color: var(--ascii-panel) !important;
+}
+
+html.ascii-adaptive .bg-token-main-surface-tertiary {
+    background-color: var(--ascii-card) !important;
 }
 
 /* Cuadro de escritura */
 
-html.ascii-wallpaper-enabled #prompt-textarea {
-    color: #f1f1f1 !important;
+html.ascii-adaptive [data-testid="composer-background"],
+html.ascii-adaptive .bg-token-bg-primary {
+
+    background-color: var(--ascii-panel) !important;
+
+    border-color: var(--ascii-border) !important;
+
+    transition: background-color 0.3s ease;
+}
+
+html.ascii-adaptive #prompt-textarea {
+    color: var(--ascii-fg) !important;
+}
+
+/* Texto principal */
+
+html.ascii-adaptive .text-token-text-primary {
+    color: var(--ascii-fg) !important;
+}
+
+/* Texto secundario */
+
+html.ascii-adaptive .text-token-text-secondary {
+    color: var(--ascii-muted) !important;
+}
+
+/* Seleccion de texto */
+
+html.ascii-adaptive ::selection {
+    background-color: var(--ascii-accent);
+    color: var(--ascii-chrome);
 }
 
 /* Accesibilidad */
@@ -57,4 +136,138 @@ html.ascii-wallpaper-enabled #prompt-textarea {
     #ascii-wallpaper {
         display: none !important;
     }
+}
+
+/* Correccion del cuadro de escritura */
+
+html.ascii-adaptive [data-composer-surface-variant] {
+    background-color: var(--ascii-panel) !important;
+    border-color: var(--ascii-border) !important;
+    color: var(--ascii-fg) !important;
+    transition: background-color 0.3s ease;
+}
+
+html.ascii-adaptive [data-composer-body],
+html.ascii-adaptive [data-composer-footer-responsive] {
+    background-color: transparent !important;
+}
+
+html.ascii-adaptive [data-composer-layout] {
+    color: var(--ascii-fg) !important;
+}
+
+/* Barra lateral - Nuevos selectores */
+
+html.ascii-adaptive [data-app-action-sidebar-scroll] {
+    background-color: var(--ascii-chrome) !important;
+    color: var(--ascii-fg) !important;
+}
+
+/* Contenedor principal de la barra lateral */
+
+html.ascii-adaptive div:has(> [data-app-action-sidebar-scroll]) {
+    background-color: var(--ascii-chrome) !important;
+    border-color: var(--ascii-border) !important;
+}
+
+/* Secciones de navegacion */
+
+html.ascii-adaptive [data-sidebar-nav-list],
+html.ascii-adaptive [data-sidebar-project-container-id],
+html.ascii-adaptive [data-app-action-sidebar-section] {
+    background-color: transparent !important;
+    color: var(--ascii-fg) !important;
+}
+
+/* Elementos de navegacion */
+
+html.ascii-adaptive .sidebar-item {
+    color: var(--ascii-fg) !important;
+    transition: background-color 0.2s ease;
+}
+
+/* Efecto al pasar el cursor */
+
+html.ascii-adaptive .sidebar-item:hover {
+    background-color: var(--ascii-card) !important;
+}
+
+/* Conversacion seleccionada */
+
+html.ascii-adaptive .sidebar-item[aria-current="page"],
+html.ascii-adaptive .sidebar-item[data-state="open"] {
+    background-color: var(--ascii-card) !important;
+}
+
+/* Barra de desplazamiento */
+
+html.ascii-adaptive [data-app-action-sidebar-scroll] {
+    scrollbar-color: var(--ascii-border) transparent;
+}
+
+/* Unificar la barra lateral */
+
+html.ascii-adaptive div:has(> [data-app-action-sidebar-scroll]),
+html.ascii-adaptive div:has(> div > [data-app-action-sidebar-scroll]) {
+    background-color: var(--ascii-chrome) !important;
+}
+
+/* Eliminar fondos negros del contenedor interno */
+
+html.ascii-adaptive div:has(> [data-app-action-sidebar-scroll])
+    > div:not([data-app-action-sidebar-scroll]) {
+    background-color: transparent !important;
+}
+
+/* Corregir el cuadro de escritura */
+
+html.ascii-adaptive [data-composer-surface-variant] {
+    background-color: var(--ascii-panel) !important;
+    border-radius: 28px !important;
+    border: 1px solid var(--ascii-border) !important;
+}
+
+html.ascii-adaptive [data-composer-body],
+html.ascii-adaptive [data-composer-footer-responsive],
+html.ascii-adaptive [data-composer-layout] {
+    background-color: transparent !important;
+}
+
+/* Efecto Glass - Version 0.3.0 */
+
+html.ascii-adaptive {
+    --ascii-glass-opacity: 65%;
+    --ascii-glass-blur: 12px;
+}
+
+/* Barra lateral translúcida */
+
+html.ascii-adaptive [data-app-action-sidebar-scroll],
+html.ascii-adaptive div:has(> [data-app-action-sidebar-scroll]),
+html.ascii-adaptive div:has(> div > [data-app-action-sidebar-scroll]) {
+
+    background-color: color-mix(
+        in srgb,
+        var(--ascii-chrome) var(--ascii-glass-opacity),
+        transparent
+    ) !important;
+
+    backdrop-filter: blur(var(--ascii-glass-blur));
+}
+
+/* Cuadro de escritura translúcido */
+
+html.ascii-adaptive [data-composer-surface-variant] {
+
+    background-color: color-mix(
+        in srgb,
+        var(--ascii-panel) var(--ascii-glass-opacity),
+        transparent
+    ) !important;
+
+    backdrop-filter: blur(var(--ascii-glass-blur));
+
+    border: 1px solid var(--ascii-border) !important;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }

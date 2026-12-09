@@ -535,4 +535,71 @@
         }
     });
 
+
+    // Colores adaptativos de la galeria
+
+    const adaptiveStyle = document.createElement("style");
+
+    adaptiveStyle.textContent = `
+        #togglePanel,
+        #panel {
+            background: var(--ascii-panel, #101319);
+            border-color: var(--ascii-border, #364052);
+            color: var(--ascii-fg, #eeeeee);
+        }
+
+        .card,
+        .icon-button,
+        #search {
+            background: var(--ascii-card, #171e29);
+            border-color: var(--ascii-border, #364052);
+            color: var(--ascii-fg, #eeeeee);
+        }
+
+        .subtitle,
+        #count {
+            color: var(--ascii-muted, #9ca8bb);
+        }
+
+        .card.selected,
+        .card:hover {
+            border-color: var(--ascii-accent, #a5b4fc);
+        }
+
+        .card.selected {
+            box-shadow: 0 0 0 1px
+                var(--ascii-accent, #a5b4fc);
+        }
+
+        .filter.active {
+            background: var(--ascii-card, #303e57);
+            border-color: var(--ascii-accent, #8297c4);
+        }
+
+        .favorite.saved {
+            color: var(--ascii-accent, #f28caf);
+        }
+
+        #togglePanel:hover {
+            background: var(--ascii-card, #303c50);
+        }
+
+        #panel,
+        #togglePanel {
+            background: color-mix(
+                in srgb,
+                var(--ascii-panel, #101319)
+                var(--ascii-glass-opacity, 65%),
+                transparent
+            );
+
+            backdrop-filter: blur(
+                var(--ascii-glass-blur, 12px)
+            );
+        }
+
+    `;
+
+    shadow.appendChild(adaptiveStyle);
+
 })();
