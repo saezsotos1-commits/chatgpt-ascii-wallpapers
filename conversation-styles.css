@@ -1,10 +1,14 @@
 
 /* ChatGPT ASCII Wallpapers */
-/* Personalizacion de conversaciones */
+/* Conversation styles - justware */
 
-/* Variables de apariencia */
+
+/* =========================================
+   1. VARIABLES DE APARIENCIA
+   ========================================= */
 
 html.ascii-adaptive {
+
     --ascii-message: color-mix(
         in srgb,
         var(--ascii-card) 75%,
@@ -19,20 +23,36 @@ html.ascii-adaptive {
     );
 }
 
-/* Burbujas de mensajes del usuario */
+html.ascii-adaptive,
+html.ascii-adaptive body,
+html.ascii-adaptive #root {
+
+    --color-text: var(--ascii-fg) !important;
+    --color-text-secondary: var(--ascii-muted) !important;
+    --color-text-tertiary: var(--ascii-muted) !important;
+
+    --text-primary: var(--ascii-fg) !important;
+    --text-secondary: var(--ascii-muted) !important;
+    --text-tertiary: var(--ascii-muted) !important;
+}
+
+
+/* =========================================
+   2. MENSAJES DEL USUARIO
+   ========================================= */
 
 html.ascii-adaptive .user-message-bubble,
 html.ascii-adaptive
-[data-message-author-role="user"] .bg-token-message-surface {
+[data-message-author-role="user"] .bg-token-message-surface,
+html.ascii-adaptive [data-user-message-bubble="true"] {
 
     background-color: var(--ascii-message) !important;
     color: var(--ascii-fg) !important;
+
     border: 1px solid var(--ascii-border) !important;
 
     transition: background-color 0.3s ease;
 }
-
-/* Texto dentro de los mensajes */
 
 html.ascii-adaptive
 [data-message-author-role="user"] .user-message-bubble {
@@ -40,33 +60,10 @@ html.ascii-adaptive
     color: var(--ascii-fg) !important;
 }
 
-/* Bloques de codigo */
 
-html.ascii-adaptive
-[data-message-author-role="assistant"] pre {
-
-    background-color: var(--ascii-panel) !important;
-    border: 1px solid var(--ascii-border) !important;
-    border-radius: 14px;
-
-    transition: background-color 0.3s ease;
-}
-
-html.ascii-adaptive
-[data-message-author-role="assistant"] pre code {
-
-    background-color: transparent !important;
-}
-
-/* Codigo dentro de una linea de texto */
-
-html.ascii-adaptive .markdown :not(pre) > code {
-
-    background-color: var(--ascii-card) !important;
-    color: var(--ascii-accent) !important;
-}
-
-/* Cabecera de la conversacion */
+/* =========================================
+   3. CABECERA Y PIE DE CONVERSACION
+   ========================================= */
 
 html.ascii-adaptive #page-header,
 html.ascii-adaptive #thread-header {
@@ -80,127 +77,112 @@ html.ascii-adaptive #thread-header {
     border-bottom-color: var(--ascii-border) !important;
 }
 
-/* Zona inferior de la conversacion */
-
 html.ascii-adaptive #thread-bottom {
 
     background-color: transparent !important;
 }
 
-/* Boton de envio */
+html.ascii-adaptive .conversation-header-control {
 
-html.ascii-adaptive
-button[data-testid="send-button"] {
+    color: var(--ascii-fg) !important;
+    border-color: transparent !important;
+}
+
+html.ascii-adaptive .conversation-header-control:hover {
+
+    background-color: var(--ascii-card) !important;
+}
+
+
+/* =========================================
+   4. BOTONES PRINCIPALES
+   ========================================= */
+
+html.ascii-adaptive button[data-testid="send-button"],
+html.ascii-adaptive button[data-testid="voice-mode-button"] {
 
     background-color: var(--ascii-accent) !important;
     color: var(--ascii-chrome) !important;
 }
 
-/* Boton de voz */
-
-html.ascii-adaptive
-button[data-testid="voice-mode-button"] {
+html.ascii-adaptive button[data-composer-voice-start="true"],
+html.ascii-adaptive button.bg-composer-primary {
 
     background-color: var(--ascii-accent) !important;
     color: var(--ascii-chrome) !important;
+    border-color: var(--ascii-accent) !important;
+
+    transition: background-color 0.25s ease;
 }
 
-/* Estado hover de los botones */
+html.ascii-adaptive button[data-composer-voice-start="true"] svg,
+html.ascii-adaptive button.bg-composer-primary svg {
 
-html.ascii-adaptive
-button[data-testid="send-button"]:hover,
-html.ascii-adaptive
-button[data-testid="voice-mode-button"]:hover {
+    color: var(--ascii-chrome) !important;
+}
+
+html.ascii-adaptive button[data-testid="send-button"]:hover,
+html.ascii-adaptive button[data-testid="voice-mode-button"]:hover,
+html.ascii-adaptive button[data-composer-voice-start="true"]:hover,
+html.ascii-adaptive button.bg-composer-primary:hover {
 
     filter: brightness(1.15);
 }
 
-/* Texto seleccionado */
+
+/* =========================================
+   5. BLOQUES DE CODIGO
+   ========================================= */
 
 html.ascii-adaptive
-[data-message-author-role] ::selection {
+[data-message-author-role="assistant"] pre {
 
-    background-color: var(--ascii-accent);
-    color: var(--ascii-chrome);
-}
-
-/* Enlaces dentro de las respuestas */
-
-html.ascii-adaptive .markdown a {
-    color: var(--ascii-accent) !important;
-}
-
-/* Tablas de las conversaciones */
-
-html.ascii-adaptive .markdown th {
-    background-color: var(--ascii-card) !important;
-}
-
-html.ascii-adaptive .markdown td,
-html.ascii-adaptive .markdown th {
-    border-color: var(--ascii-border) !important;
-}
-
-/* Separadores */
-
-html.ascii-adaptive .markdown hr {
-    border-color: var(--ascii-border) !important;
-}
-
-/* Selectores actuales de ChatGPT */
-
-/* Burbuja del usuario */
-
-html.ascii-adaptive [data-user-message-bubble="true"] {
-
-    background-color: color-mix(
-        in srgb,
-        var(--ascii-card) 75%,
-        var(--ascii-accent) 25%
-    ) !important;
-
-    color: var(--ascii-fg) !important;
+    background-color: var(--ascii-panel) !important;
 
     border: 1px solid var(--ascii-border) !important;
+    border-radius: 14px;
 
     transition: background-color 0.3s ease;
 }
 
-/* Contenedor principal de codigo */
+html.ascii-adaptive
+[data-message-author-role="assistant"] pre code {
+
+    background-color: transparent !important;
+}
+
+html.ascii-adaptive .markdown :not(pre) > code {
+
+    background-color: var(--ascii-card) !important;
+    color: var(--ascii-accent) !important;
+}
+
+/* Contenedor principal */
 
 html.ascii-adaptive [data-code-block="true"] {
 
     background-color: var(--ascii-panel) !important;
-
     border-color: var(--ascii-border) !important;
-
     color: var(--ascii-fg) !important;
 
     transition: background-color 0.3s ease;
 }
 
-/* Cabecera del bloque de codigo */
+/* Cabecera del editor */
 
-html.ascii-adaptive [data-code-block="true"]
-[data-markdown-copy="exclude"] {
+html.ascii-adaptive
+[data-code-block="true"] [data-markdown-copy="exclude"] {
 
     background-color: var(--ascii-card) !important;
-
     color: var(--ascii-fg) !important;
 
     border-bottom: 1px solid var(--ascii-border);
 }
 
-/* Superficie del editor */
+/* Superficies del editor CodeMirror */
 
-html.ascii-adaptive [data-code-block="true"]
-[data-editor-search-surface="true"] {
-
-    background-color: transparent !important;
-}
-
-/* Editor CodeMirror */
-
+html.ascii-adaptive
+[data-code-block="true"] [data-editor-search-surface="true"],
 html.ascii-adaptive [data-code-block="true"] .cm-editor,
 html.ascii-adaptive [data-code-block="true"] .cm-scroller,
 html.ascii-adaptive [data-code-block="true"] .cm-content,
@@ -209,7 +191,7 @@ html.ascii-adaptive [data-code-block="true"] .cm-gutters {
     background-color: transparent !important;
 }
 
-/* Controles del bloque de codigo */
+/* Controles */
 
 html.ascii-adaptive [data-code-block-controls="true"] {
 
@@ -226,46 +208,36 @@ html.ascii-adaptive [data-code-block-controls="true"] button:hover {
     background-color: var(--ascii-border) !important;
 }
 
-/* Cursor del editor */
-
 html.ascii-adaptive [data-code-block="true"] .cm-cursor {
 
     border-left-color: var(--ascii-accent) !important;
 }
 
-/* Integracion visual avanzada - v0.3.0 */
+/* Compatibilidad con temas claros */
 
-/* Boton de voz y acciones principales */
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] {
 
-html.ascii-adaptive button[data-composer-voice-start="true"],
-html.ascii-adaptive button.bg-composer-primary {
-
-    background-color: var(--ascii-accent) !important;
-
-    color: var(--ascii-chrome) !important;
-
-    border-color: var(--ascii-accent) !important;
-
-    transition: background-color 0.25s ease;
+    background-color: var(--ascii-panel) !important;
+    border-color: var(--ascii-border) !important;
 }
 
-/* Iconos de los botones principales */
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] .cm-editor {
 
-html.ascii-adaptive button[data-composer-voice-start="true"] svg,
-html.ascii-adaptive button.bg-composer-primary svg {
-
-    color: var(--ascii-chrome) !important;
+    color: var(--ascii-fg) !important;
 }
 
-/* Efecto hover */
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] .cm-cursor {
 
-html.ascii-adaptive button[data-composer-voice-start="true"]:hover,
-html.ascii-adaptive button.bg-composer-primary:hover {
-
-    filter: brightness(1.15);
+    border-left-color: var(--ascii-accent) !important;
 }
 
-/* Contenedor completo de la barra lateral */
+
+/* =========================================
+   6. BARRA LATERAL
+   ========================================= */
 
 html.ascii-adaptive [data-sidebar-navigation-root="true"] {
 
@@ -277,11 +249,8 @@ html.ascii-adaptive [data-sidebar-navigation-root="true"] {
     ) !important;
 
     color: var(--ascii-fg) !important;
-
     border-color: var(--ascii-border) !important;
 }
-
-/* Fondo exterior de la barra lateral */
 
 html.ascii-adaptive .bg-surface:has(
     [data-sidebar-navigation-root="true"]
@@ -290,17 +259,12 @@ html.ascii-adaptive .bg-surface:has(
     background-color: var(--ascii-chrome) !important;
 }
 
-/* Cabecera y pie de la barra lateral */
-
 html.ascii-adaptive
 [data-sidebar-navigation-root="true"] .h-toolbar {
 
     background-color: var(--ascii-chrome) !important;
-
     color: var(--ascii-fg) !important;
 }
-
-/* Seccion del perfil */
 
 html.ascii-adaptive
 [data-sidebar-navigation-root="true"]
@@ -309,128 +273,18 @@ div.h-toolbar:has([data-profile-label-with-subtitle]) {
     background-color: var(--ascii-chrome) !important;
 }
 
-/* Titulo de la conversacion */
 
-html.ascii-adaptive .conversation-header-control {
+/* =========================================
+   7. TEXTO DE LAS CONVERSACIONES
+   ========================================= */
 
-    color: var(--ascii-fg) !important;
-
-    border-color: transparent !important;
-}
-
-html.ascii-adaptive .conversation-header-control:hover {
-
-    background-color: var(--ascii-card) !important;
-}
-
-/* Editor de codigo en temas claros */
-
-html.ascii-adaptive.ascii-light-theme
-[data-code-block="true"] {
-
-    background-color: #20242c !important;
-    border-color: var(--ascii-border) !important;
-}
-
-html.ascii-adaptive.ascii-light-theme
-[data-code-block="true"] .cm-editor {
-
-    color: #e8eaf0 !important;
-}
-
-html.ascii-adaptive.ascii-light-theme
-[data-code-block="true"] .cm-cursor {
-
-    border-left-color: #ffffff !important;
-}
-
-/* Contraste de conversaciones en temas claros */
-
-html.ascii-adaptive.ascii-light-theme
-[data-content-search-unit-key]:not([data-code-block] *) {
-    color: var(--ascii-fg) !important;
-}
-
-/* Texto de las respuestas */
-
-html.ascii-adaptive.ascii-light-theme
-[data-content-search-unit-key]
-:is(p, li, h1, h2, h3, h4, strong, em, blockquote)
-:not([data-code-block] *) {
-    color: var(--ascii-fg) !important;
-}
-
-html.ascii-adaptive.ascii-light-theme
-.markdown {
-    color: var(--ascii-fg) !important;
-}
-
-html.ascii-adaptive.ascii-light-theme
-.text-size-chat:not([data-code-block] *) {
-    color: var(--ascii-fg) !important;
-}
-
-/* Texto del perfil */
-
-html.ascii-adaptive.ascii-light-theme
-[data-profile-label-with-subtitle],
-html.ascii-adaptive.ascii-light-theme
-[data-profile-label-with-subtitle] span {
-    color: var(--ascii-fg) !important;
-}
-
-/* Editor adaptativo con sincronizacion nativa */
-
-html.ascii-adaptive.ascii-light-theme
-[data-code-block="true"] {
-    background-color: var(--ascii-panel) !important;
-    border-color: var(--ascii-border) !important;
-}
-
-html.ascii-adaptive.ascii-light-theme
-[data-code-block="true"] .cm-editor {
-    color: var(--ascii-fg) !important;
-}
-
-html.ascii-adaptive.ascii-light-theme
-[data-code-block="true"] .cm-cursor {
-    border-left-color: var(--ascii-accent) !important;
-}
-
-/* Contraste universal - Temas claros y oscuros */
-
-/* Variables principales de texto */
-
-html.ascii-adaptive,
-html.ascii-adaptive body,
-html.ascii-adaptive #root {
-    --color-text: var(--ascii-fg) !important;
-    --color-text-secondary: var(--ascii-muted) !important;
-    --color-text-tertiary: var(--ascii-muted) !important;
-
-    --text-primary: var(--ascii-fg) !important;
-    --text-secondary: var(--ascii-muted) !important;
-    --text-tertiary: var(--ascii-muted) !important;
-}
-
-/* Texto de las conversaciones */
-
-html.ascii-adaptive
-[data-content-search-unit-key],
-
-html.ascii-adaptive
-[data-message-author-role],
-
-html.ascii-adaptive
-.text-size-chat:not([data-code-block] *),
-
-html.ascii-adaptive
-.markdown {
+html.ascii-adaptive [data-content-search-unit-key],
+html.ascii-adaptive [data-message-author-role],
+html.ascii-adaptive .text-size-chat:not([data-code-block] *),
+html.ascii-adaptive .markdown {
 
     color: var(--ascii-fg) !important;
 }
-
-/* Parrafos y encabezados */
 
 html.ascii-adaptive
 [data-content-search-unit-key]
@@ -439,26 +293,84 @@ html.ascii-adaptive
     color: var(--ascii-fg) !important;
 }
 
-/* Textos secundarios */
-
 html.ascii-adaptive .text-secondary,
 html.ascii-adaptive .text-tertiary {
 
     color: var(--ascii-muted) !important;
 }
 
-/* Texto del perfil */
+/* Perfil */
 
-html.ascii-adaptive
+html.ascii-adaptive [data-profile-label-with-subtitle],
+html.ascii-adaptive [data-profile-label-with-subtitle] span {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Refuerzo de contraste en temas claros */
+
+html.ascii-adaptive.ascii-light-theme
+[data-content-search-unit-key]:not([data-code-block] *),
+
+html.ascii-adaptive.ascii-light-theme .markdown,
+
+html.ascii-adaptive.ascii-light-theme
+.text-size-chat:not([data-code-block] *),
+
+html.ascii-adaptive.ascii-light-theme
 [data-profile-label-with-subtitle],
 
-html.ascii-adaptive
+html.ascii-adaptive.ascii-light-theme
 [data-profile-label-with-subtitle] span {
 
     color: var(--ascii-fg) !important;
 }
 
-/* Compatibilidad con ecuaciones matematicas */
+html.ascii-adaptive.ascii-light-theme
+[data-content-search-unit-key]
+:is(p, li, h1, h2, h3, h4, strong, em, blockquote)
+:not([data-code-block] *) {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Seleccion de texto */
+
+html.ascii-adaptive
+[data-message-author-role] ::selection {
+
+    background-color: var(--ascii-accent);
+    color: var(--ascii-chrome);
+}
+
+/* Enlaces */
+
+html.ascii-adaptive .markdown a {
+
+    color: var(--ascii-accent) !important;
+}
+
+
+/* =========================================
+   8. TABLAS Y SEPARADORES
+   ========================================= */
+
+html.ascii-adaptive .markdown th {
+
+    background-color: var(--ascii-card) !important;
+}
+
+html.ascii-adaptive .markdown td,
+html.ascii-adaptive .markdown th,
+html.ascii-adaptive .markdown hr {
+
+    border-color: var(--ascii-border) !important;
+}
+
+
+/* =========================================
+   9. ECUACIONES MATEMATICAS
+   ========================================= */
 
 html.ascii-adaptive .katex,
 html.ascii-adaptive .katex-display,
@@ -471,8 +383,6 @@ html.ascii-adaptive [data-math] {
     color: var(--ascii-fg) !important;
 }
 
-/* Elementos internos de las ecuaciones */
-
 html.ascii-adaptive .katex span,
 html.ascii-adaptive .katex-display span,
 html.ascii-adaptive mjx-container * {
@@ -480,7 +390,7 @@ html.ascii-adaptive mjx-container * {
     color: var(--ascii-fg) !important;
 }
 
-/* Simbolos matematicos SVG */
+/* Simbolos SVG */
 
 html.ascii-adaptive .katex svg,
 html.ascii-adaptive mjx-container svg {
@@ -499,50 +409,35 @@ html.ascii-adaptive .katex .underline-line {
     border-color: var(--ascii-fg) !important;
 }
 
-/* Compatibilidad con componentes interactivos */
 
-/* Tarjetas adaptativas */
+/* =========================================
+   10. COMPONENTES INTERACTIVOS
+   ========================================= */
 
-html.ascii-adaptive
-[data-d-component="card"] {
+html.ascii-adaptive [data-d-component="card"] {
 
     --color-surface-elevated: var(--ascii-card) !important;
     --color-border: var(--ascii-border) !important;
 
-    --smoothing-background-color:
-        var(--ascii-card) !important;
+    --smoothing-background-color: var(--ascii-card) !important;
+
+    --color-text: var(--ascii-fg) !important;
+    --color-text-secondary: var(--ascii-muted) !important;
+    --color-text-tertiary: var(--ascii-muted) !important;
 
     background-color: var(--ascii-card) !important;
     border-color: var(--ascii-border) !important;
     color: var(--ascii-fg) !important;
 }
 
-/* Titulos de tarjetas */
-
 html.ascii-adaptive
-[data-d-component="card"]
-[data-d-component="title"] {
+[data-d-component="card"] [data-d-component="title"] {
 
     color: var(--ascii-fg) !important;
 }
 
-/* Textos secundarios */
-
 html.ascii-adaptive
-[data-d-component="card"] {
-
-    --color-text: var(--ascii-fg) !important;
-    --color-text-secondary: var(--ascii-muted) !important;
-    --color-text-tertiary: var(--ascii-muted) !important;
-}
-
-/* Divisores internos */
-
-html.ascii-adaptive
-[data-d-component="card"]
-[data-d-component="divider"] {
+[data-d-component="card"] [data-d-component="divider"] {
 
     --divider-color: var(--ascii-border) !important;
 }
-
-
