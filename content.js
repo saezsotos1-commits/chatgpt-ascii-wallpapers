@@ -1,6 +1,6 @@
 
 // ChatGPT ASCII Wallpapers
-// Version 0.4.0
+// Version 0.5.0
 // Motor grafico optimizado
 // Licencia original: LICENSE-ANTIGRAVITY
 
@@ -451,3 +451,4 @@
     });
 
 })();
+

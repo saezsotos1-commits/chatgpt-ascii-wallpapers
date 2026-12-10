@@ -458,3 +458,91 @@ html.ascii-adaptive
     color: var(--ascii-fg) !important;
 }
 
+/* Compatibilidad con ecuaciones matematicas */
+
+html.ascii-adaptive .katex,
+html.ascii-adaptive .katex-display,
+html.ascii-adaptive .katex-html,
+html.ascii-adaptive .MathJax,
+html.ascii-adaptive mjx-container,
+html.ascii-adaptive math,
+html.ascii-adaptive [data-math] {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Elementos internos de las ecuaciones */
+
+html.ascii-adaptive .katex span,
+html.ascii-adaptive .katex-display span,
+html.ascii-adaptive mjx-container * {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Simbolos matematicos SVG */
+
+html.ascii-adaptive .katex svg,
+html.ascii-adaptive mjx-container svg {
+
+    color: var(--ascii-fg) !important;
+    fill: currentColor !important;
+}
+
+/* Fracciones y radicales */
+
+html.ascii-adaptive .katex .frac-line,
+html.ascii-adaptive .katex .sqrt-line,
+html.ascii-adaptive .katex .overline-line,
+html.ascii-adaptive .katex .underline-line {
+
+    border-color: var(--ascii-fg) !important;
+}
+
+/* Compatibilidad con componentes interactivos */
+
+/* Tarjetas adaptativas */
+
+html.ascii-adaptive
+[data-d-component="card"] {
+
+    --color-surface-elevated: var(--ascii-card) !important;
+    --color-border: var(--ascii-border) !important;
+
+    --smoothing-background-color:
+        var(--ascii-card) !important;
+
+    background-color: var(--ascii-card) !important;
+    border-color: var(--ascii-border) !important;
+    color: var(--ascii-fg) !important;
+}
+
+/* Titulos de tarjetas */
+
+html.ascii-adaptive
+[data-d-component="card"]
+[data-d-component="title"] {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Textos secundarios */
+
+html.ascii-adaptive
+[data-d-component="card"] {
+
+    --color-text: var(--ascii-fg) !important;
+    --color-text-secondary: var(--ascii-muted) !important;
+    --color-text-tertiary: var(--ascii-muted) !important;
+}
+
+/* Divisores internos */
+
+html.ascii-adaptive
+[data-d-component="card"]
+[data-d-component="divider"] {
+
+    --divider-color: var(--ascii-border) !important;
+}
+
+

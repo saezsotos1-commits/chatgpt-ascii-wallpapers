@@ -1,258 +1,813 @@
 
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
 
-    <title>ASCII Wallpapers</title>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ASCII Wallpapers by justware</title>
 
     <style>
+
         * {
             box-sizing: border-box;
         }
 
+        :root {
+            color-scheme: dark;
+
+            --background: #111113;
+            --surface: #1b1b1e;
+            --border: #303034;
+            --text: #f2f2f3;
+            --muted: #929297;
+            --accent: #b4b4bc;
+        }
+
         body {
-            width: 320px;
+            width: 340px;
             margin: 0;
             padding: 20px;
-            background: #101319;
-            color: #eeeeee;
+            background: var(--background);
+            color: var(--text);
             font-family: Arial, sans-serif;
-            color-scheme: dark;
+        }
+
+        button,
+        select,
+        input {
+            font: inherit;
+        }
+
+        button,
+        select {
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        select:focus-visible,
+        input:focus-visible,
+        summary:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
         }
 
         .header {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
         }
 
-        h1 {
-            font-size: 21px;
-            margin: 0 0 6px;
-        }
-
-        .version {
-            color: #a5b4fc;
-            font-size: 10px;
-            padding: 5px 8px;
-            border: 1px solid #363b45;
-            border-radius: 5px;
+        .brand {
+            margin: 0;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: -1.8px;
         }
 
         .subtitle {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 2.1px;
+        }
+
+        .power {
+            position: relative;
+            display: flex;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .power input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .power-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            transition: background 0.2s,
+                        color 0.2s;
+            pointer-events: none;
+        }
+
+        .power input:checked + .power-icon {
+            color: #a4d6b5;
+            background: #222f28;
+            border-color: #405a49;
+        }
+
+        .power input:focus-visible + .power-icon {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 17px 0;
+        }
+
+        /* Vista previa del tema */
+
+        .preview {
+            height: 145px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #09071c;
+        }
+
+        #previewCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .preview-status {
+            position: absolute;
+            top: 11px;
+            left: 11px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            background: rgba(17,17,19,0.82);
+            color: #dddddf;
+            font-size: 9px;
+            letter-spacing: 0.8px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #a4d6b5;
+        }
+
+        .preview.disabled .status-dot {
+            background: #77777d;
+        }
+
+        .preview.disabled canvas {
+            opacity: 0.2;
+        }
+
+        .preview-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 22px 12px 12px;
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.9)
+            );
+        }
+
+        .preview-label {
+            font-size: 9px;
+            color: #bbbbc0;
+            letter-spacing: 1.3px;
+            margin-bottom: 5px;
+        }
+
+        .preview-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* Controles principales */
+
+        .theme-select {
+            width: 100%;
+            margin-top: 12px;
+            padding: 11px 10px;
+        }
+
+        select {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        optgroup {
+            color: #a1a1a8;
+        }
+
+        option {
+            color: var(--text);
+        }
+
+        .open-button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 10px;
+            padding: 12px;
+            color: #eeeeee;
+            background: #262629;
+            border: 1px solid #39393d;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .open-button:hover {
+            background: #323236;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 34px;
+        }
+
+        .setting-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 12px;
+        }
+
+        .setting-title svg {
+            color: var(--muted);
+        }
+
+        #performanceMode {
+            max-width: 155px;
+            padding: 7px;
+            font-size: 11px;
+        }
+
+        .performance-info {
+            margin-top: 8px;
+            padding-left: 27px;
+            color: var(--muted);
             font-size: 10px;
-            color: #8b93a5;
-            letter-spacing: 1.2px;
-            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Selector de idioma */
+
+        .language-row {
+            margin-top: 13px;
+        }
+
+        #language {
+            min-width: 100px;
+            padding: 7px;
+            font-size: 11px;
+        }
+
+        /* Ajustes avanzados */
+
+        details {
+            margin-top: 14px;
+        }
+
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            list-style: none;
+            font-size: 12px;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary > svg {
+            width: 15px;
+            height: 15px;
+            color: var(--muted);
+            transition: transform 0.2s;
+        }
+
+        details[open] summary > svg {
+            transform: rotate(180deg);
+        }
+
+        .advanced-content {
+            margin-top: 13px;
+            padding: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
         }
 
         .control {
-            margin-bottom: 18px;
+            margin-bottom: 17px;
         }
 
         .control-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-bottom: 9px;
         }
 
-        label {
-            font-size: 13px;
-        }
-
-        select {
-            width: 100%;
-            padding: 11px;
-            background: #1b2029;
-            border: 1px solid #363b45;
-            color: #eeeeee;
-            border-radius: 7px;
-            margin-top: 8px;
-            cursor: pointer;
-        }
-
-        optgroup {
-            color: #a5b4fc;
-            font-weight: bold;
-        }
-
-        option {
-            color: #eeeeee;
-            font-weight: normal;
+        .value {
+            color: var(--accent);
+            font-size: 11px;
         }
 
         input[type="range"] {
             width: 100%;
-            accent-color: #a5b4fc;
+            margin: 0;
+            accent-color: #b4b4bc;
             cursor: pointer;
         }
 
-        input[type="checkbox"] {
-            accent-color: #a5b4fc;
-            cursor: pointer;
+        #reset {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            color: #bdbdc2;
+            border: 1px solid #3b3b40;
+            border-radius: 6px;
+            font-size: 11px;
         }
 
-        .value {
-            color: #a5b4fc;
-            font-size: 12px;
+        #reset:hover {
+            background: #29292d;
         }
 
-        .toggle {
+        /* Pie de pagina */
+
+        .footer-top {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 12px;
-            background: #1b2029;
-            border: 1px solid #292f3a;
-            border-radius: 8px;
-        }
-
-        .info {
-            padding: 10px;
-            font-size: 11px;
-            line-height: 1.5;
-            color: #a1a8b8;
-            background: #171b23;
-            border-radius: 7px;
-            margin-bottom: 18px;
-        }
-
-        button {
-            width: 100%;
-            padding: 11px;
-            background: #1b2029;
-            border: 1px solid #363b45;
-            color: #eeeeee;
-            border-radius: 7px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        button:hover {
-            background: #2b3445;
-        }
-
-        hr {
-            border: none;
-            border-top: 1px solid #363b45;
-            margin: 18px 0;
-        }
-
-        footer {
-            text-align: center;
-            color: #858d9e;
+            justify-content: space-between;
+            color: var(--muted);
             font-size: 10px;
-            line-height: 1.7;
         }
 
-        footer a {
-            color: #a5b4fc;
+        .slogan {
+            margin-top: 12px;
+            text-align: center;
+            color: #a1a1a6;
+            font-size: 10px;
+        }
+
+        .credits {
+            text-align: center;
+            font-size: 9px;
+            color: #828287;
+            line-height: 1.8;
+            margin-top: 7px;
+        }
+
+        .credits a {
+            color: #aaaab0;
             text-decoration: none;
         }
+
+        .credits a:hover {
+            text-decoration: underline;
+        }
+
+        #message {
+            color: #e6a2a2;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        #message[hidden] {
+            display: none;
+        }
+
     </style>
+
 </head>
 
 <body>
 
-    <div class="header">
-        <h1>ASCII Wallpapers</h1>
-        <span class="version">v0.2.0</span>
-    </div>
+    <header class="header">
 
-    <div class="subtitle">
-        PERSONALIZE YOUR CHATGPT
-    </div>
+        <div>
 
-    <div class="control toggle">
-        <input type="checkbox" id="enabled" checked>
-        <label for="enabled">Activar fondo animado</label>
-    </div>
+            <h1 class="brand">justware.</h1>
 
-    <div class="control">
-        <label for="theme">Tema visual</label>
+            <div class="subtitle">
+                ASCII WALLPAPERS
+            </div>
 
-        <select id="theme">
-
-            <optgroup label="Antigravity Originals">
-                <option value="agy-jelly">Jellyfish</option>
-                <option value="agy-koi">Koi Pond</option>
-                <option value="agy-retro">Retro Sunset</option>
-                <option value="agy-galaxy">Spiral Galaxy HD</option>
-                <option value="agy-blackhole">Black Hole</option>
-                <option value="agy-catnap">Starry Catnap</option>
-                <option value="agy-rain">Night Rain</option>
-                <option value="agy-neon">Neon Alley</option>
-            </optgroup>
-
-            <optgroup label="Classic Wallpapers">
-                <option value="galaxy">Spiral Galaxy</option>
-                <option value="matrix">Digital Rain</option>
-                <option value="aurora">Aurora</option>
-            </optgroup>
-
-        </select>
-    </div>
-
-    <div class="control">
-        <div class="control-header">
-            <label for="intensity">Intensidad</label>
-            <span class="value" id="intensityValue">45%</span>
         </div>
 
-        <input type="range" id="intensity"
-               min="10" max="100" value="45">
-    </div>
+        <label class="power"
+               id="powerLabel"
+               title="Enable or disable wallpaper">
 
-    <div class="control">
-        <div class="control-header">
-            <label for="speed">Velocidad</label>
-            <span class="value" id="speedValue">1.0x</span>
+            <input type="checkbox"
+                   id="enabled"
+                   aria-label="Enable wallpaper">
+
+            <span class="power-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round">
+
+                    <path d="M12 3v9"/>
+
+                    <path d="M6 6a8 8 0 1 0 12 0"/>
+
+                </svg>
+
+            </span>
+
+        </label>
+
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- Vista previa -->
+
+    <div class="preview" id="preview">
+
+        <canvas id="previewCanvas"
+                width="600"
+                height="290">
+        </canvas>
+
+        <div class="preview-status">
+
+            <span class="status-dot"></span>
+
+            <span id="statusText">ACTIVE</span>
+
         </div>
 
-        <input type="range" id="speed"
-               min="0.2" max="3" step="0.1" value="1">
-    </div>
+        <div class="preview-caption">
 
-    <div class="control">
-        <div class="control-header">
-            <label for="fontSize">Tamaño de caracteres</label>
-            <span class="value" id="fontSizeValue">12px</span>
+            <div class="preview-label"
+                 data-i18n="currentTheme">
+                CURRENT THEME
+            </div>
+
+            <div class="preview-name"
+                 id="themeName">
+                Spiral Galaxy
+            </div>
+
         </div>
 
-        <input type="range" id="fontSize"
-               min="8" max="24" value="12">
     </div>
 
-    <div class="info">
-        Los fondos originales de Antigravity se renderizan
-        directamente en tu navegador.
-    </div>
+    <!-- Selector de temas -->
 
-    <button id="reset">
-        Restablecer configuración
+    <select id="theme"
+            class="theme-select"
+            aria-label="Select wallpaper">
+    </select>
+
+    <button class="open-button"
+            id="openChatGPT">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.6">
+
+            <rect x="3" y="3"
+                  width="7" height="7" rx="1"/>
+
+            <rect x="14" y="3"
+                  width="7" height="7" rx="1"/>
+
+            <rect x="3" y="14"
+                  width="7" height="7" rx="1"/>
+
+            <rect x="14" y="14"
+                  width="7" height="7" rx="1"/>
+
+        </svg>
+
+        <span data-i18n="openChatGPT">
+            Open ChatGPT
+        </span>
+
     </button>
 
-    <hr>
+    <div class="divider"></div>
+
+    <!-- Rendimiento -->
+
+    <div class="setting-row">
+
+        <label class="setting-title"
+               for="performanceMode">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 stroke-linecap="round">
+
+                <path d="M4 19a9 9 0 1 1 16 0"/>
+
+                <path d="m12 14 5-6"/>
+
+                <circle cx="12" cy="14" r="1.5"/>
+
+            </svg>
+
+            <span data-i18n="performance">
+                Performance
+            </span>
+
+        </label>
+
+        <select id="performanceMode">
+
+            <option value="eco"
+                    data-i18n="eco">
+                Battery saver
+            </option>
+
+            <option value="balanced"
+                    data-i18n="balanced">
+                Balanced
+            </option>
+
+            <option value="max"
+                    data-i18n="max">
+                Maximum
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="performance-info"
+         id="performanceInfo">
+        30 FPS · 75% render scale
+    </div>
+
+    <!-- Idioma -->
+
+    <div class="setting-row language-row">
+
+        <label class="setting-title"
+               for="language">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6">
+
+                <circle cx="12" cy="12" r="9"/>
+
+                <ellipse cx="12" cy="12"
+                         rx="4" ry="9"/>
+
+                <path d="M3 12h18"/>
+
+            </svg>
+
+            <span data-i18n="language">
+                Language
+            </span>
+
+        </label>
+
+        <select id="language">
+
+            <option value="en">
+                English
+            </option>
+
+            <option value="es">
+                Español
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Configuracion avanzada -->
+
+    <details>
+
+        <summary>
+
+            <span class="setting-title">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round">
+
+                    <path d="M3 6h18 M3 12h18 M3 18h18"/>
+
+                    <circle cx="8" cy="6" r="2"
+                            fill="#111113"/>
+
+                    <circle cx="16" cy="12" r="2"
+                            fill="#111113"/>
+
+                    <circle cx="10" cy="18" r="2"
+                            fill="#111113"/>
+
+                </svg>
+
+                <span data-i18n="advanced">
+                    Advanced settings
+                </span>
+
+            </span>
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+                <path d="m6 9 6 6 6-6"/>
+
+            </svg>
+
+        </summary>
+
+        <div class="advanced-content">
+
+            <div class="control">
+
+                <div class="control-header">
+
+                    <label for="intensity"
+                           data-i18n="intensity">
+                        Intensity
+                    </label>
+
+                    <span class="value"
+                          id="intensityValue">
+                        45%
+                    </span>
+
+                </div>
+
+                <input type="range"
+                       id="intensity"
+                       min="10"
+                       max="100"
+                       value="45">
+
+            </div>
+
+            <div class="control">
+
+                <div class="control-header">
+
+                    <label for="speed"
+                           data-i18n="speed">
+                        Speed
+                    </label>
+
+                    <span class="value"
+                          id="speedValue">
+                        1.0x
+                    </span>
+
+                </div>
+
+                <input type="range"
+                       id="speed"
+                       min="0.2"
+                       max="3"
+                       step="0.1"
+                       value="1">
+
+            </div>
+
+            <div class="control">
+
+                <div class="control-header">
+
+                    <label for="fontSize"
+                           data-i18n="fontSize">
+                        Character size
+                    </label>
+
+                    <span class="value"
+                          id="fontSizeValue">
+                        12px
+                    </span>
+
+                </div>
+
+                <input type="range"
+                       id="fontSize"
+                       min="8"
+                       max="24"
+                       value="12">
+
+            </div>
+
+            <button id="reset"
+                    data-i18n="reset">
+                Reset settings
+            </button>
+
+        </div>
+
+    </details>
+
+    <div id="message"
+         role="alert"
+         hidden>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Identidad y creditos -->
 
     <footer>
-        ChatGPT ASCII Wallpapers v0.2.0
-        <br>
-        Motor original:
-        <a href="https://github.com/erlttt0/antigravity-ascii-wallpapers"
-           target="_blank" rel="noopener noreferrer">
-            Antigravity ASCII Wallpapers
-        </a>
-        <br>
-        MIT License
+
+        <div class="footer-top">
+
+            <span id="version">v0.5.0</span>
+
+            <span id="themeCount">109 themes</span>
+
+        </div>
+
+        <div class="slogan">
+            Software for everyone.
+        </div>
+
+        <div class="credits">
+
+            <span data-i18n="basedOn">
+                Based on
+            </span>
+
+            <a href="https://github.com/erlttt0/antigravity-ascii-wallpapers"
+               target="_blank"
+               rel="noopener noreferrer">
+                Antigravity ASCII Wallpapers
+            </a>
+
+            <br>
+
+            <span data-i18n="license">
+                MIT License
+            </span>
+
+        </div>
+
     </footer>
 
-   
+    <script src="wallpaper-scenes.js"></script>
+    <script src="antigravity-scenes.js"></script>
     <script src="antigravity-themes.js"></script>
+    <script src="translations.js"></script>
     <script src="popup.js"></script>
 
 </body>
-</html>
 
+</html>
