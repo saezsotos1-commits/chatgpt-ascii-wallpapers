@@ -1,6 +1,6 @@
 
 // ChatGPT ASCII Wallpapers
-// Vistas previas animadas - Version 0.4.0
+// Vistas previas optimizadas - Version 0.4.0
 
 (() => {
     "use strict";
@@ -10,27 +10,17 @@
     if (!host || !host.shadowRoot) return;
 
     const shadow = host.shadowRoot;
-
     const panel = shadow.getElementById("panel");
     const grid = shadow.getElementById("grid");
 
     if (!panel || !grid) return;
-
-    // Configuracion de rendimiento
-
-    const FPS = 15;
-    const FRAME_INTERVAL = 1000 / FPS;
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
 
     let activeCanvas = null;
     let activeTheme = null;
     let animationId = null;
 
     let startTime = 0;
-    let lastFrame = 0;
+    let nextFrame = null;
 
     // Dibujar una escena
 
@@ -57,7 +47,7 @@
         );
     }
 
-    // Comprobar si la tarjeta sigue visible
+    // Comprobar visibilidad
 
     function isVisible(canvas) {
 
@@ -86,7 +76,17 @@
         );
     }
 
-    // Detener la animacion activa
+    // Comprobar perfil de rendimiento
+
+    function canAnimate() {
+
+        return (
+            ASCIIPerformance.shouldAnimate() &&
+            ASCIIPerformance.getPreviewFPS() > 0
+        );
+    }
+
+    // Detener vista previa
 
     function stopPreview() {
 
@@ -106,26 +106,35 @@
         activeTheme = null;
 
         startTime = 0;
-        lastFrame = 0;
+        nextFrame = null;
     }
 
-    // Bucle de animacion limitado a 15 FPS
+    // Bucle con FPS dinamicos
 
     function animate(timestamp) {
+
+        animationId = null;
 
         if (
             !activeCanvas ||
             !activeTheme ||
-            reducedMotion.matches ||
+            !canAnimate() ||
             !isVisible(activeCanvas)
         ) {
+
             stopPreview();
             return;
         }
 
-        if (timestamp - lastFrame >= FRAME_INTERVAL) {
+        const fps =
+            ASCIIPerformance.getPreviewFPS();
 
-            lastFrame = timestamp;
+        const frameInterval = 1000 / fps;
+
+        if (
+            nextFrame === null ||
+            timestamp >= nextFrame - 0.5
+        ) {
 
             const seconds =
                 5 + (timestamp - startTime) / 1000;
@@ -148,20 +157,33 @@
                 stopPreview();
                 return;
             }
+
+            if (nextFrame === null) {
+
+                nextFrame =
+                    timestamp + frameInterval;
+
+            } else {
+
+                nextFrame += frameInterval;
+
+                if (nextFrame <= timestamp) {
+
+                    nextFrame =
+                        timestamp + frameInterval;
+                }
+            }
         }
 
-        animationId = requestAnimationFrame(animate);
+        animationId =
+            requestAnimationFrame(animate);
     }
 
-    // Iniciar una vista previa
+    // Iniciar vista previa
 
     function startPreview(card) {
 
-        if (
-            reducedMotion.matches ||
-            panel.hidden ||
-            document.hidden
-        ) {
+        if (!canAnimate() || panel.hidden) {
             return;
         }
 
@@ -169,7 +191,8 @@
 
         if (!canvas) return;
 
-        const theme = AntigravityThemes[canvas.dataset.id];
+        const theme =
+            AntigravityThemes[canvas.dataset.id];
 
         if (!theme) return;
 
@@ -181,31 +204,34 @@
         activeTheme = theme;
 
         startTime = performance.now();
-        lastFrame = 0;
+        nextFrame = null;
 
         card.classList.add("preview-playing");
 
-        animationId = requestAnimationFrame(animate);
+        animationId =
+            requestAnimationFrame(animate);
     }
 
-    // Detectar el cursor sobre las tarjetas
+    // Detectar entrada del cursor
 
     grid.addEventListener("pointerover", event => {
 
         if (event.pointerType === "touch") return;
 
-        const card = event.target.closest?.(".card");
+        const card =
+            event.target.closest?.(".card");
 
         if (!card || !grid.contains(card)) return;
 
         startPreview(card);
     });
 
-    // Detener cuando el cursor abandona la tarjeta
+    // Detectar salida del cursor
 
     grid.addEventListener("pointerout", event => {
 
-        const card = event.target.closest?.(".card");
+        const card =
+            event.target.closest?.(".card");
 
         if (!card) return;
 
@@ -216,27 +242,26 @@
             return;
         }
 
-        if (card.querySelector("canvas") === activeCanvas) {
+        if (
+            card.querySelector("canvas") ===
+            activeCanvas
+        ) {
+
             stopPreview();
         }
     });
 
-    // Detener al salir completamente de la galeria
+    grid.addEventListener(
+        "pointerleave",
+        stopPreview
+    );
 
-    grid.addEventListener("pointerleave", stopPreview);
+    window.addEventListener(
+        "blur",
+        stopPreview
+    );
 
-    // Detener al cambiar de pestana
-
-    document.addEventListener("visibilitychange", () => {
-
-        if (document.hidden) {
-            stopPreview();
-        }
-    });
-
-    window.addEventListener("blur", stopPreview);
-
-    // Detectar cierre de la galeria o apertura de Settings
+    // Detectar cierre de galeria
 
     const panelObserver = new MutationObserver(() => {
 
@@ -244,6 +269,7 @@
             panel.hidden ||
             panel.classList.contains("settings-open")
         ) {
+
             stopPreview();
         }
     });
@@ -253,11 +279,15 @@
         attributeFilter: ["hidden", "class"]
     });
 
-    // Detener si cambia el catalogo
+    // Detectar cambios del catalogo
 
     const gridObserver = new MutationObserver(() => {
 
-        if (activeCanvas && !activeCanvas.isConnected) {
+        if (
+            activeCanvas &&
+            !activeCanvas.isConnected
+        ) {
+
             stopPreview();
         }
     });
@@ -266,16 +296,21 @@
         childList: true
     });
 
-    // Respetar movimiento reducido
+    // Sincronizar con el gestor de rendimiento
 
-    reducedMotion.addEventListener("change", () => {
+    ASCIIPerformance.subscribe(() => {
 
-        if (reducedMotion.matches) {
+        if (!canAnimate()) {
+
             stopPreview();
+
+        } else {
+
+            nextFrame = null;
         }
     });
 
-    // Estilos de la tarjeta animada
+    // Estilos de tarjeta animada
 
     const style = document.createElement("style");
 

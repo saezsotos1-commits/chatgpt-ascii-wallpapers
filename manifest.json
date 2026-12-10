@@ -16,6 +16,7 @@
                 "wallpaper-scenes.js",
                 "antigravity-scenes.js",
                 "antigravity-themes.js",
+                "performance-manager.js",
                 "content.js",
                 "theme-styles.js",
                 "theme-panel.js",

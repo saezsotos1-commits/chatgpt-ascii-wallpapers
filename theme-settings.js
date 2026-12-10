@@ -1,6 +1,7 @@
 
 // ChatGPT ASCII Wallpapers
-// Configuracion avanzada - Version 0.3.0
+// Configuracion avanzada - Version 0.4.0
+// Integracion de perfiles de rendimiento
 
 (() => {
     "use strict";
@@ -27,7 +28,7 @@
 
     let settings = { ...defaults };
 
-    // Estilos del menu de configuracion
+    // Estilos del menu
 
     const style = document.createElement("style");
 
@@ -58,6 +59,7 @@
             border: 1px solid var(--ascii-border, #364052);
             border-radius: 10px;
             background: var(--ascii-card, #171e29);
+            color: var(--ascii-fg, #eeeeee);
         }
 
         .setting-line {
@@ -151,6 +153,83 @@
             font-size: 10px;
             color: var(--ascii-muted, #9ca8bb);
         }
+
+        /* Perfiles de rendimiento */
+
+        .performance-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .performance-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--ascii-panel, #101319);
+            border: 1px solid var(--ascii-border, #364052);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .performance-option:hover,
+        .performance-option.selected {
+            border-color: var(--ascii-accent, #a5b4fc);
+        }
+
+        .performance-option input {
+            accent-color: var(--ascii-accent, #a5b4fc);
+        }
+
+        .performance-option-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--ascii-fg, #eeeeee);
+        }
+
+        .performance-option-description {
+            margin-top: 4px;
+            font-size: 11px;
+            color: var(--ascii-muted, #9ca8bb);
+        }
+
+        .performance-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .performance-stat {
+            padding: 10px 4px;
+            text-align: center;
+            background: var(--ascii-panel, #101319);
+            border: 1px solid var(--ascii-border, #364052);
+            border-radius: 8px;
+        }
+
+        .performance-number {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--ascii-accent, #a5b4fc);
+        }
+
+        .performance-label {
+            display: block;
+            margin-top: 5px;
+            font-size: 10px;
+            color: var(--ascii-muted, #9ca8bb);
+        }
+
+        .performance-note {
+            margin-top: 12px;
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--ascii-muted, #9ca8bb);
+        }
     `;
 
     shadow.appendChild(style);
@@ -161,8 +240,9 @@
 
     button.id = "settingsButton";
     button.className = "icon-button";
-    button.title = "Configuracion";
-    button.setAttribute("aria-label", "Configuracion");
+    button.title = "Configuración";
+
+    button.setAttribute("aria-label", "Configuración");
     button.setAttribute("aria-expanded", "false");
 
     button.innerHTML = `
@@ -196,11 +276,118 @@
     view.hidden = true;
 
     view.innerHTML = `
+
+        <div class="settings-heading">
+            RENDIMIENTO
+        </div>
+
+        <div class="setting-row">
+
+            <div class="performance-options"
+                 role="radiogroup"
+                 aria-label="Perfil de rendimiento">
+
+                <label class="performance-option">
+
+                    <input type="radio"
+                           name="performanceMode"
+                           value="eco">
+
+                    <div>
+                        <div class="performance-option-title">
+                            Ahorro de batería
+                        </div>
+
+                        <div class="performance-option-description">
+                            Menor consumo de recursos.
+                        </div>
+                    </div>
+
+                </label>
+
+                <label class="performance-option">
+
+                    <input type="radio"
+                           name="performanceMode"
+                           value="balanced">
+
+                    <div>
+                        <div class="performance-option-title">
+                            Equilibrado
+                        </div>
+
+                        <div class="performance-option-description">
+                            Equilibrio entre fluidez y consumo.
+                        </div>
+                    </div>
+
+                </label>
+
+                <label class="performance-option">
+
+                    <input type="radio"
+                           name="performanceMode"
+                           value="max">
+
+                    <div>
+                        <div class="performance-option-title">
+                            Máximo rendimiento
+                        </div>
+
+                        <div class="performance-option-description">
+                            Animaciones con mayor fluidez.
+                        </div>
+                    </div>
+
+                </label>
+
+            </div>
+
+            <div class="performance-stats">
+
+                <div class="performance-stat">
+                    <span class="performance-number"
+                          id="performanceFPS">30</span>
+
+                    <span class="performance-label">
+                        FPS fondo
+                    </span>
+                </div>
+
+                <div class="performance-stat">
+                    <span class="performance-number"
+                          id="performancePreview">15</span>
+
+                    <span class="performance-label">
+                        FPS previas
+                    </span>
+                </div>
+
+                <div class="performance-stat">
+                    <span class="performance-number"
+                          id="performanceBlur">12px</span>
+
+                    <span class="performance-label">
+                        Glass máximo
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="performance-note">
+                Límites de rendimiento del perfil.
+                Las animaciones se detienen automáticamente
+                en pestañas ocultas.
+            </div>
+
+        </div>
+
         <div class="settings-heading">
             APARIENCIA
         </div>
 
         <div class="setting-row">
+
             <div class="setting-line">
                 <label for="settingAdaptive">
                     Colores adaptativos
@@ -214,9 +401,11 @@
                 Sincroniza los colores de ChatGPT
                 con el fondo seleccionado.
             </div>
+
         </div>
 
         <div class="setting-row">
+
             <div class="setting-line">
                 <label for="settingGlass">
                     Efecto Glass
@@ -229,9 +418,11 @@
             <div class="setting-description">
                 Activa transparencias y desenfoque.
             </div>
+
         </div>
 
         <div class="setting-row">
+
             <div class="setting-line">
                 <label for="settingOpacity">
                     Opacidad
@@ -244,9 +435,11 @@
             <input type="range"
                    id="settingOpacity"
                    min="20" max="100" step="1">
+
         </div>
 
         <div class="setting-row">
+
             <div class="setting-line">
                 <label for="settingBlur">
                     Desenfoque
@@ -259,13 +452,19 @@
             <input type="range"
                    id="settingBlur"
                    min="0" max="30" step="1">
+
+            <div class="setting-description"
+                 id="effectiveBlurLabel">
+            </div>
+
         </div>
 
         <div class="settings-heading">
-            ANIMACION ASCII
+            ANIMACIÓN ASCII
         </div>
 
         <div class="setting-row">
+
             <div class="setting-line">
                 <label for="settingIntensity">
                     Intensidad
@@ -278,9 +477,11 @@
             <input type="range"
                    id="settingIntensity"
                    min="10" max="100" step="1">
+
         </div>
 
         <div class="setting-row">
+
             <div class="setting-line">
                 <label for="settingSpeed">
                     Velocidad
@@ -293,12 +494,14 @@
             <input type="range"
                    id="settingSpeed"
                    min="0.2" max="3" step="0.1">
+
         </div>
 
         <div class="setting-row">
+
             <div class="setting-line">
                 <label for="settingFont">
-                    Tamano de caracteres
+                    Tamaño de caracteres
                 </label>
 
                 <span class="setting-value"
@@ -308,17 +511,18 @@
             <input type="range"
                    id="settingFont"
                    min="8" max="24" step="1">
+
         </div>
 
         <button class="icon-button"
                 id="settingsReset">
-            Restablecer configuracion
+            Restablecer configuración
         </button>
 
         <div class="settings-footer">
-            ChatGPT ASCII Wallpapers v0.3.0
+            ChatGPT ASCII Wallpapers v0.4.0
             <br>
-            Los cambios se guardan automaticamente.
+            Los cambios se guardan automáticamente.
         </div>
     `;
 
@@ -326,15 +530,46 @@
 
     const get = id => shadow.getElementById(id);
 
+    // Actualizar indicadores de rendimiento
+
+    function updatePerformance() {
+
+        const profile = ASCIIPerformance.getProfile();
+        const mode = ASCIIPerformance.getMode();
+
+        view.querySelectorAll(
+            'input[name="performanceMode"]'
+        ).forEach(input => {
+
+            input.checked = input.value === mode;
+
+            input.closest(".performance-option")
+                .classList.toggle(
+                    "selected",
+                    input.checked
+                );
+        });
+
+        get("performanceFPS").textContent =
+            ASCIIPerformance.getFPS() || "OFF";
+
+        get("performancePreview").textContent =
+            ASCIIPerformance.getPreviewFPS() || "OFF";
+
+        get("performanceBlur").textContent =
+            profile.maxBlur + "px";
+    }
+
     // Aplicar transparencia y desenfoque
 
     function applyGlass() {
+
         const opacity = settings.glassEnabled
             ? settings.glassOpacity
             : 100;
 
         const blur = settings.glassEnabled
-            ? settings.glassBlur
+            ? ASCIIPerformance.getBlur(settings.glassBlur)
             : 0;
 
         root.style.setProperty(
@@ -346,11 +581,26 @@
             "--ascii-glass-blur",
             blur + "px"
         );
+
+        get("effectiveBlurLabel").textContent =
+            settings.glassEnabled
+                ? "Desenfoque aplicado: " + blur + "px"
+                : "Efecto Glass desactivado.";
+
+        if (
+            settings.glassEnabled &&
+            blur < settings.glassBlur
+        ) {
+
+            get("effectiveBlurLabel").textContent +=
+                " (limitado por el perfil de rendimiento)";
+        }
     }
 
-    // Actualizar los controles
+    // Actualizar controles
 
     function updateControls() {
+
         get("settingAdaptive").checked =
             settings.adaptiveColors;
 
@@ -393,12 +643,15 @@
         get("settingBlur").disabled =
             !settings.glassEnabled;
 
+        updatePerformance();
+
         applyGlass();
     }
 
     // Guardado automatico
 
     function save(key, value) {
+
         settings[key] = value;
 
         updateControls();
@@ -408,7 +661,33 @@
         });
     }
 
-    // Eventos
+    // Seleccionar perfil de rendimiento
+
+    view.querySelectorAll(
+        'input[name="performanceMode"]'
+    ).forEach(input => {
+
+        input.addEventListener("change", () => {
+
+            if (input.checked) {
+
+                ASCIIPerformance.setMode(
+                    input.value
+                );
+            }
+        });
+    });
+
+    // Sincronizar con el gestor de rendimiento
+
+    ASCIIPerformance.subscribe(() => {
+
+        updatePerformance();
+
+        applyGlass();
+    });
+
+    // Eventos de apariencia
 
     get("settingAdaptive")
         .addEventListener("change", event => {
@@ -430,9 +709,14 @@
             save("glassBlur", Number(event.target.value));
         });
 
+    // Eventos de animacion
+
     get("settingIntensity")
         .addEventListener("input", event => {
-            save("intensity", Number(event.target.value) / 100);
+            save(
+                "intensity",
+                Number(event.target.value) / 100
+            );
         });
 
     get("settingSpeed")
@@ -445,11 +729,14 @@
             save("fontSize", Number(event.target.value));
         });
 
-    // Restablecer ajustes
+    // Restablecer todos los ajustes
 
     get("settingsReset")
         .addEventListener("click", () => {
+
             settings = { ...defaults };
+
+            ASCIIPerformance.setMode("balanced");
 
             chrome.storage.local.set(defaults);
 
@@ -459,11 +746,18 @@
     // Cambiar entre galeria y configuracion
 
     function showSettings(open) {
+
         view.hidden = !open;
 
-        panel.classList.toggle("settings-open", open);
+        panel.classList.toggle(
+            "settings-open",
+            open
+        );
 
-        button.classList.toggle("active", open);
+        button.classList.toggle(
+            "active",
+            open
+        );
 
         button.setAttribute(
             "aria-expanded",
@@ -473,22 +767,31 @@
         const heading = panel.querySelector("h2");
 
         if (heading) {
-            heading.textContent = open ? "Settings" : "Themes";
+
+            heading.textContent =
+                open ? "Settings" : "Themes";
         }
 
         get("random").hidden = open;
 
         panel.scrollTop = 0;
+
+        if (open) {
+            updateControls();
+        }
     }
 
     button.addEventListener("click", () => {
+
         showSettings(view.hidden);
     });
 
     // Regresar a la galeria al cerrar el panel
 
     const panelObserver = new MutationObserver(() => {
+
         if (panel.hidden) {
+
             showSettings(false);
         }
     });
@@ -501,24 +804,41 @@
     // Recuperar preferencias guardadas
 
     chrome.storage.local.get(defaults, saved => {
-        settings = { ...defaults, ...saved };
+
+        settings = {
+            ...defaults,
+            ...saved
+        };
 
         updateControls();
     });
 
     // Sincronizar con el menu de Chrome
 
-    chrome.storage.onChanged.addListener((changes, area) => {
-        if (area !== "local") return;
+    chrome.storage.onChanged.addListener(
+        (changes, area) => {
 
-        for (const key in changes) {
-            if (key in defaults) {
-                settings[key] =
-                    changes[key].newValue ?? defaults[key];
+            if (area !== "local") return;
+
+            let changed = false;
+
+            for (const key in changes) {
+
+                if (key in defaults) {
+
+                    settings[key] =
+                        changes[key].newValue ??
+                        defaults[key];
+
+                    changed = true;
+                }
+            }
+
+            if (changed) {
+
+                updateControls();
             }
         }
-
-        updateControls();
-    });
+    );
 
 })();
