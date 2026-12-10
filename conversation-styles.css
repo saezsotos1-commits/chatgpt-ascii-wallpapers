@@ -322,3 +322,139 @@ html.ascii-adaptive .conversation-header-control:hover {
 
     background-color: var(--ascii-card) !important;
 }
+
+/* Editor de codigo en temas claros */
+
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] {
+
+    background-color: #20242c !important;
+    border-color: var(--ascii-border) !important;
+}
+
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] .cm-editor {
+
+    color: #e8eaf0 !important;
+}
+
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] .cm-cursor {
+
+    border-left-color: #ffffff !important;
+}
+
+/* Contraste de conversaciones en temas claros */
+
+html.ascii-adaptive.ascii-light-theme
+[data-content-search-unit-key]:not([data-code-block] *) {
+    color: var(--ascii-fg) !important;
+}
+
+/* Texto de las respuestas */
+
+html.ascii-adaptive.ascii-light-theme
+[data-content-search-unit-key]
+:is(p, li, h1, h2, h3, h4, strong, em, blockquote)
+:not([data-code-block] *) {
+    color: var(--ascii-fg) !important;
+}
+
+html.ascii-adaptive.ascii-light-theme
+.markdown {
+    color: var(--ascii-fg) !important;
+}
+
+html.ascii-adaptive.ascii-light-theme
+.text-size-chat:not([data-code-block] *) {
+    color: var(--ascii-fg) !important;
+}
+
+/* Texto del perfil */
+
+html.ascii-adaptive.ascii-light-theme
+[data-profile-label-with-subtitle],
+html.ascii-adaptive.ascii-light-theme
+[data-profile-label-with-subtitle] span {
+    color: var(--ascii-fg) !important;
+}
+
+/* Editor adaptativo con sincronizacion nativa */
+
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] {
+    background-color: var(--ascii-panel) !important;
+    border-color: var(--ascii-border) !important;
+}
+
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] .cm-editor {
+    color: var(--ascii-fg) !important;
+}
+
+html.ascii-adaptive.ascii-light-theme
+[data-code-block="true"] .cm-cursor {
+    border-left-color: var(--ascii-accent) !important;
+}
+
+/* Contraste universal - Temas claros y oscuros */
+
+/* Variables principales de texto */
+
+html.ascii-adaptive,
+html.ascii-adaptive body,
+html.ascii-adaptive #root {
+    --color-text: var(--ascii-fg) !important;
+    --color-text-secondary: var(--ascii-muted) !important;
+    --color-text-tertiary: var(--ascii-muted) !important;
+
+    --text-primary: var(--ascii-fg) !important;
+    --text-secondary: var(--ascii-muted) !important;
+    --text-tertiary: var(--ascii-muted) !important;
+}
+
+/* Texto de las conversaciones */
+
+html.ascii-adaptive
+[data-content-search-unit-key],
+
+html.ascii-adaptive
+[data-message-author-role],
+
+html.ascii-adaptive
+.text-size-chat:not([data-code-block] *),
+
+html.ascii-adaptive
+.markdown {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Parrafos y encabezados */
+
+html.ascii-adaptive
+[data-content-search-unit-key]
+:is(p, li, h1, h2, h3, h4, h5, h6, strong, em, blockquote):not([data-code-block] *) {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Textos secundarios */
+
+html.ascii-adaptive .text-secondary,
+html.ascii-adaptive .text-tertiary {
+
+    color: var(--ascii-muted) !important;
+}
+
+/* Texto del perfil */
+
+html.ascii-adaptive
+[data-profile-label-with-subtitle],
+
+html.ascii-adaptive
+[data-profile-label-with-subtitle] span {
+
+    color: var(--ascii-fg) !important;
+}
+

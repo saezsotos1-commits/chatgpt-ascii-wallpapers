@@ -117,10 +117,10 @@ const OriginalAntigravityThemes =
     {"id":"antigravitylogo","name":"Antigravity Core","light":false,"custom":true,"sky":"#05080f","floor":"#0b1424","beam":"#52e8c8","chrome":"#080c17","panel":"#0a101f","card":"#121c33","fg":"#eef8ff","muted":"#90adc9","border":"#243c5e","accent":"#5cebd0","ink":"#05080f","glyph":"#172642"}
   ];
 
+
 const AntigravityThemes = Object.fromEntries(
     OriginalAntigravityThemes
         .filter(theme =>
-            !theme.light &&
             !["custom", "equalizer", "leafpulse", "acrylic"]
                 .includes(theme.id)
         )

@@ -1,6 +1,7 @@
 
 // ChatGPT ASCII Wallpapers
-// Colores adaptativos - Version 0.3.0
+// Colores adaptativos - Version 0.4.0
+// Sincronizacion automatica de temas claros y oscuros
 
 (() => {
     "use strict";
@@ -9,6 +10,7 @@
 
     const classicPalettes = {
         galaxy: {
+            light: false,
             chrome: "#09071c",
             panel: "#0a081e",
             card: "#181436",
@@ -19,6 +21,7 @@
         },
 
         matrix: {
+            light: false,
             chrome: "#030d07",
             panel: "#04110a",
             card: "#0c2214",
@@ -29,6 +32,7 @@
         },
 
         aurora: {
+            light: false,
             chrome: "#0a1724",
             panel: "#0b1826",
             card: "#16283a",
@@ -39,11 +43,13 @@
         }
     };
 
-    let settings = {
+    const defaults = {
         enabled: true,
         theme: "galaxy",
         adaptiveColors: true
     };
+
+    let settings = { ...defaults };
 
     const properties = [
         "chrome",
@@ -55,13 +61,56 @@
         "accent"
     ];
 
+    // Conservar la apariencia nativa
+
+    let originalTheme = root.getAttribute("data-theme");
+    let managedTheme = null;
+
+    // Sincronizar apariencia de ChatGPT
+
+    function syncAppearance(isLight) {
+
+        if (managedTheme === null) {
+            originalTheme = root.getAttribute("data-theme");
+        }
+
+        managedTheme = isLight ? "light" : "dark";
+
+        if (root.getAttribute("data-theme") !== managedTheme) {
+            root.setAttribute("data-theme", managedTheme);
+        }
+    }
+
+    // Restaurar apariencia original
+
+    function restoreAppearance() {
+
+        if (managedTheme === null) return;
+
+        managedTheme = null;
+
+        if (originalTheme === null) {
+            root.removeAttribute("data-theme");
+        } else {
+            root.setAttribute("data-theme", originalTheme);
+        }
+    }
+
     function removeColors() {
+
         root.classList.remove("ascii-adaptive");
+        root.classList.remove("ascii-light-theme");
+
+        root.style.removeProperty("--ascii-color-scheme");
 
         for (const property of properties) {
             root.style.removeProperty("--ascii-" + property);
         }
+
+        restoreAppearance();
     }
+
+    // Aplicar colores del tema seleccionado
 
     function applyColors() {
 
@@ -87,25 +136,78 @@
             );
         }
 
+        const isLight = Boolean(palette.light);
+
         root.classList.add("ascii-adaptive");
+
+        root.classList.toggle(
+            "ascii-light-theme",
+            isLight
+        );
+
+        root.style.setProperty(
+            "--ascii-color-scheme",
+            isLight ? "light" : "dark"
+        );
+
+        syncAppearance(isLight);
     }
 
-    chrome.storage.local.get(settings, saved => {
-        settings = saved;
+    // Detectar cambios externos de apariencia
+
+    const appearanceObserver = new MutationObserver(() => {
+
+        const currentTheme = root.getAttribute("data-theme");
+
+        if (managedTheme === null) {
+            originalTheme = currentTheme;
+            return;
+        }
+
+        if (currentTheme !== managedTheme) {
+
+            originalTheme = currentTheme;
+
+            root.setAttribute("data-theme", managedTheme);
+        }
+    });
+
+    appearanceObserver.observe(root, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+    });
+
+    // Cargar preferencias guardadas
+
+    chrome.storage.local.get(defaults, saved => {
+
+        settings = { ...defaults, ...saved };
+
         applyColors();
     });
+
+    // Detectar cambios en tiempo real
 
     chrome.storage.onChanged.addListener((changes, area) => {
 
         if (area !== "local") return;
 
+        let changed = false;
+
         for (const key in changes) {
-            if (key in settings) {
-                settings[key] = changes[key].newValue;
+
+            if (key in defaults) {
+
+                settings[key] =
+                    changes[key].newValue ?? defaults[key];
+
+                changed = true;
             }
         }
 
-        applyColors();
+        if (changed) {
+            applyColors();
+        }
     });
 
 })();

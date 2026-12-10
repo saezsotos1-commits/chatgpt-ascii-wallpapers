@@ -1,4 +1,4 @@
-
+﻿
 // ChatGPT ASCII Wallpapers
 // Galeria integrada de temas - Version 0.2.0
 // Motor original de Antigravity - Licencia MIT
@@ -244,14 +244,22 @@
                    aria-label="Buscar fondos">
 
             <div class="filters">
-                <button class="filter active" data-filter="all">
-                    Todos
-                </button>
+    <button class="filter active" data-filter="all">
+        Todos
+    </button>
 
-                <button class="filter" data-filter="favorites">
-                    Favoritos
-                </button>
-            </div>
+    <button class="filter" data-filter="dark">
+        Oscuros
+    </button>
+
+    <button class="filter" data-filter="light">
+        Claros
+    </button>
+
+    <button class="filter" data-filter="favorites">
+        Favoritos
+    </button>
+</div>
 
             <div id="count"></div>
 
@@ -347,18 +355,31 @@
     }
 
     function visibleThemes() {
-        const query = search.value.trim().toLowerCase();
 
-        return themes.filter(([id, data]) => {
-            const matchesSearch =
-                data.name.toLowerCase().includes(query);
+    const query = search.value.trim().toLowerCase();
 
-            const matchesFilter =
-                filter === "all" || favorites.includes(id);
+    return themes.filter(([id, data]) => {
 
-            return matchesSearch && matchesFilter;
-        });
-    }
+        const matchesSearch =
+            data.name.toLowerCase().includes(query);
+
+        let matchesFilter = true;
+
+        if (filter === "dark") {
+            matchesFilter = !data.light;
+        }
+
+        if (filter === "light") {
+            matchesFilter = Boolean(data.light);
+        }
+
+        if (filter === "favorites") {
+            matchesFilter = favorites.includes(id);
+        }
+
+        return matchesSearch && matchesFilter;
+    });
+}
 
     function renderGallery() {
         observer.disconnect();
@@ -541,6 +562,29 @@
     const adaptiveStyle = document.createElement("style");
 
     adaptiveStyle.textContent = `
+        button,
+        .name,
+        .choose,
+        .filter {
+            color: var(--ascii-fg, #eeeeee);
+        }
+
+        .filter {
+            border-color: var(--ascii-border, #364052);
+        }
+
+        .filters {
+            flex-wrap: wrap;
+        }
+
+        .favorite {
+            color: var(--ascii-muted, #aaaaaa);
+        }
+
+        #search::placeholder {
+            color: var(--ascii-muted, #9ca8bb);
+        }
+
         #togglePanel,
         #panel {
             background: var(--ascii-panel, #101319);
@@ -603,3 +647,6 @@
     shadow.appendChild(adaptiveStyle);
 
 })();
+
+
+

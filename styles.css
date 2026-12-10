@@ -271,3 +271,117 @@ html.ascii-adaptive [data-composer-surface-variant] {
 
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
+
+/* Compatibilidad con temas claros - v0.4.0 */
+
+html.ascii-adaptive {
+    color-scheme: var(--ascii-color-scheme, dark);
+}
+
+html.ascii-adaptive.ascii-light-theme body {
+
+    background-color: var(--ascii-chrome) !important;
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Variables de contraste */
+
+html.ascii-adaptive.ascii-light-theme,
+html.ascii-adaptive.ascii-light-theme body {
+
+    --text-primary: var(--ascii-fg) !important;
+
+    --text-secondary: var(--ascii-muted) !important;
+
+    --text-tertiary: var(--ascii-muted) !important;
+}
+
+/* Cuadro de escritura */
+
+html.ascii-adaptive.ascii-light-theme
+[data-composer-surface-variant] {
+
+    color: var(--ascii-fg) !important;
+
+    border-color: var(--ascii-border) !important;
+}
+
+html.ascii-adaptive.ascii-light-theme
+#prompt-textarea {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Barra lateral */
+
+html.ascii-adaptive.ascii-light-theme
+.sidebar-item {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Texto de las conversaciones */
+
+html.ascii-adaptive.ascii-light-theme
+[data-message-author-role] {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Esquema de colores de la galeria */
+
+html.ascii-adaptive #ascii-theme-button {
+
+    color-scheme: var(--ascii-color-scheme, dark);
+}
+
+/* Correccion de contraste para temas claros */
+
+html.ascii-adaptive.ascii-light-theme,
+html.ascii-adaptive.ascii-light-theme body,
+html.ascii-adaptive.ascii-light-theme #root {
+
+    --color-text: var(--ascii-fg) !important;
+
+    --color-text-secondary: var(--ascii-muted) !important;
+
+    --color-text-tertiary: var(--ascii-muted) !important;
+}
+
+/* Texto principal */
+
+html.ascii-adaptive.ascii-light-theme .text-default,
+html.ascii-adaptive.ascii-light-theme .markdown,
+html.ascii-adaptive.ascii-light-theme .markdown p,
+html.ascii-adaptive.ascii-light-theme .markdown li,
+html.ascii-adaptive.ascii-light-theme .markdown h1,
+html.ascii-adaptive.ascii-light-theme .markdown h2,
+html.ascii-adaptive.ascii-light-theme .markdown h3 {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Texto secundario */
+
+html.ascii-adaptive.ascii-light-theme .text-secondary,
+html.ascii-adaptive.ascii-light-theme .text-tertiary {
+
+    color: var(--ascii-muted) !important;
+}
+
+/* Texto del cuadro de escritura */
+
+html.ascii-adaptive.ascii-light-theme
+[data-composer-surface-variant] [contenteditable="true"] {
+
+    color: var(--ascii-fg) !important;
+}
+
+/* Barra lateral */
+
+html.ascii-adaptive.ascii-light-theme
+[data-sidebar-navigation-root="true"] .h-toolbar {
+
+    color: var(--ascii-fg) !important;
+}
