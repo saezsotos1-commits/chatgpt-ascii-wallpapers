@@ -1,6 +1,7 @@
 
 // ChatGPT ASCII Wallpapers
 // Sistema de idiomas - justware
+// English / Español
 
 const ASCIITranslations = (() => {
 
@@ -9,6 +10,9 @@ const ASCIITranslations = (() => {
     const dictionary = {
 
         en: {
+
+            // Popup
+
             language: "Language",
             active: "ACTIVE",
             disabled: "DISABLED",
@@ -31,10 +35,63 @@ const ASCIITranslations = (() => {
             license: "MIT License",
             enableWallpaper: "Enable or disable wallpaper",
             selectWallpaper: "Select wallpaper",
-            saveError: "Unable to save settings."
+            saveError: "Unable to save settings.",
+
+            // Galeria
+
+            gallery: "Themes",
+            settings: "Settings",
+            random: "Random",
+            closeGallery: "Close gallery",
+            gallerySubtitle: "Personalize your workspace.",
+            search: "Search wallpapers...",
+            all: "All",
+            dark: "Dark",
+            light: "Light",
+            favorites: "Favorites",
+            available: "wallpapers available",
+            turnOff: "Disable wallpaper",
+            turnOn: "Enable wallpaper",
+            removeFavorite: "Remove from favorites",
+            addFavorite: "Add to favorites",
+
+            // Rendimiento
+
+            performanceHeading: "PERFORMANCE",
+            profile: "Performance profile",
+            ecoDescription: "Lower resource usage.",
+            balancedDescription: "Balance between smoothness and resource usage.",
+            maxTitle: "Maximum performance",
+            maxDescription: "Smoother animations.",
+            backgroundFPS: "Wallpaper FPS",
+            previewFPS: "Preview FPS",
+            maxGlass: "Max glass blur",
+            performanceNote: "Performance limits for this profile. Animations stop automatically in hidden tabs.",
+
+            // Apariencia
+
+            appearance: "APPEARANCE",
+            adaptive: "Adaptive colors",
+            adaptiveDescription: "Synchronizes ChatGPT colors with the selected wallpaper.",
+            glass: "Glass effect",
+            glassDescription: "Enables transparency and blur.",
+            opacity: "Opacity",
+            blur: "Blur",
+
+            // Animacion
+
+            animation: "ASCII ANIMATION",
+            autoSaved: "Changes are saved automatically.",
+            off: "OFF",
+            appliedBlur: "Applied blur:",
+            glassDisabled: "Glass effect disabled.",
+            limited: " (limited by the performance profile)"
         },
 
         es: {
+
+            // Popup
+
             language: "Idioma",
             active: "ACTIVO",
             disabled: "DESACTIVADO",
@@ -57,41 +114,92 @@ const ASCIITranslations = (() => {
             license: "Licencia MIT",
             enableWallpaper: "Activar o desactivar fondo",
             selectWallpaper: "Seleccionar fondo",
-            saveError: "No se pudieron guardar los ajustes."
+            saveError: "No se pudieron guardar los ajustes.",
+
+            // Galeria
+
+            gallery: "Temas",
+            settings: "Configuración",
+            random: "Aleatorio",
+            closeGallery: "Cerrar galería",
+            gallerySubtitle: "Personaliza tu espacio de trabajo.",
+            search: "Buscar fondos...",
+            all: "Todos",
+            dark: "Oscuros",
+            light: "Claros",
+            favorites: "Favoritos",
+            available: "fondos disponibles",
+            turnOff: "Desactivar fondo",
+            turnOn: "Activar fondo",
+            removeFavorite: "Quitar de favoritos",
+            addFavorite: "Añadir a favoritos",
+
+            // Rendimiento
+
+            performanceHeading: "RENDIMIENTO",
+            profile: "Perfil de rendimiento",
+            ecoDescription: "Menor consumo de recursos.",
+            balancedDescription: "Equilibrio entre fluidez y consumo.",
+            maxTitle: "Máximo rendimiento",
+            maxDescription: "Animaciones con mayor fluidez.",
+            backgroundFPS: "FPS fondo",
+            previewFPS: "FPS previas",
+            maxGlass: "Glass máximo",
+            performanceNote: "Límites de rendimiento del perfil. Las animaciones se detienen automáticamente en pestañas ocultas.",
+
+            // Apariencia
+
+            appearance: "APARIENCIA",
+            adaptive: "Colores adaptativos",
+            adaptiveDescription: "Sincroniza los colores de ChatGPT con el fondo seleccionado.",
+            glass: "Efecto Glass",
+            glassDescription: "Activa transparencias y desenfoque.",
+            opacity: "Opacidad",
+            blur: "Desenfoque",
+
+            // Animacion
+
+            animation: "ANIMACIÓN ASCII",
+            autoSaved: "Los cambios se guardan automáticamente.",
+            off: "NO",
+            appliedBlur: "Desenfoque aplicado:",
+            glassDisabled: "Efecto Glass desactivado.",
+            limited: " (limitado por el perfil de rendimiento)"
         }
 
     };
 
     function getDefaultLanguage() {
 
-        const browserLanguage =
-            chrome.i18n.getUILanguage();
-
-        return browserLanguage
+        return chrome.i18n.getUILanguage()
             .toLowerCase()
             .startsWith("es")
                 ? "es"
                 : "en";
     }
 
+    function normalizeLanguage(value) {
+
+        return value === "en" || value === "es"
+            ? value
+            : getDefaultLanguage();
+    }
+
     function translate(key, language) {
 
-        const selected =
-            dictionary[language] ||
-            dictionary.en;
-
-        return selected[key] ||
-            dictionary.en[key] ||
-            key;
+        return dictionary[normalizeLanguage(language)][key]
+            ?? dictionary.en[key]
+            ?? key;
     }
 
     return Object.freeze({
 
         getDefaultLanguage,
 
+        normalizeLanguage,
+
         translate
 
     });
 
 })();
-

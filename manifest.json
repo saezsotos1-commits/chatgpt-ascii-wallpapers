@@ -4,29 +4,53 @@
     "name": "ChatGPT ASCII Wallpapers",
     "version": "0.5.0",
     "description": "Fondos ASCII animados para personalizar ChatGPT.",
-    "permissions": ["storage"],
+
+    "permissions": [
+        "storage"
+    ],
+
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+
     "action": {
         "default_title": "ASCII Wallpapers",
-        "default_popup": "popup.html"
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
     },
+
     "content_scripts": [
         {
-            "matches": ["https://chatgpt.com/*"],
+            "matches": [
+                "https://chatgpt.com/*"
+            ],
+
             "js": [
                 "wallpaper-scenes.js",
                 "antigravity-scenes.js",
                 "antigravity-themes.js",
                 "performance-manager.js",
+                "translations.js",
                 "content.js",
                 "theme-styles.js",
                 "theme-panel.js",
                 "theme-settings.js",
                 "theme-previews.js"
             ],
+
             "css": [
                 "styles.css",
                 "conversation-styles.css"
             ],
+
             "run_at": "document_idle"
         }
     ]

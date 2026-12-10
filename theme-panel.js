@@ -1,14 +1,16 @@
 ﻿
 // ChatGPT ASCII Wallpapers
-// Galeria integrada de temas - Version 0.2.0
+// Galeria integrada bilingue - justware
 // Motor original de Antigravity - Licencia MIT
 
 (() => {
+
     "use strict";
 
     if (document.getElementById("ascii-theme-button")) return;
 
     const host = document.createElement("div");
+
     host.id = "ascii-theme-button";
 
     document.body.appendChild(host);
@@ -17,6 +19,7 @@
 
     shadow.innerHTML = `
         <style>
+
             :host {
                 all: initial;
                 position: fixed;
@@ -213,6 +216,7 @@
                 font-size: 11px;
                 margin-bottom: 12px;
             }
+
         </style>
 
         <button id="togglePanel"
@@ -223,92 +227,223 @@
         <section id="panel" hidden>
 
             <div class="header">
+
                 <h2>Themes</h2>
 
-                <button class="icon-button" id="random">
-                    Aleatorio
+                <button class="icon-button"
+                        id="random">
+                    Random
                 </button>
 
-                <button class="icon-button" id="close"
-                        aria-label="Cerrar galeria">
+                <button class="icon-button"
+                        id="close"
+                        aria-label="Close gallery">
                     X
                 </button>
+
             </div>
 
             <div class="subtitle">
-                Personaliza tu espacio de trabajo.
+                Personalize your workspace.
             </div>
 
-            <input id="search" type="search"
-                   placeholder="Buscar fondos..."
-                   aria-label="Buscar fondos">
+            <input id="search"
+                   type="search"
+                   placeholder="Search wallpapers..."
+                   aria-label="Search wallpapers">
 
             <div class="filters">
-    <button class="filter active" data-filter="all">
-        Todos
-    </button>
 
-    <button class="filter" data-filter="dark">
-        Oscuros
-    </button>
+                <button class="filter active"
+                        data-filter="all">
+                    All
+                </button>
 
-    <button class="filter" data-filter="light">
-        Claros
-    </button>
+                <button class="filter"
+                        data-filter="dark">
+                    Dark
+                </button>
 
-    <button class="filter" data-filter="favorites">
-        Favoritos
-    </button>
-</div>
+                <button class="filter"
+                        data-filter="light">
+                    Light
+                </button>
+
+                <button class="filter"
+                        data-filter="favorites">
+                    Favorites
+                </button>
+
+            </div>
 
             <div id="count"></div>
 
             <div id="grid"></div>
 
             <div class="bottom">
-                <button class="icon-button" id="off">
-                    Desactivar fondo
+
+                <button class="icon-button"
+                        id="off">
+                    Disable wallpaper
                 </button>
+
             </div>
 
         </section>
     `;
 
-    const panel = shadow.getElementById("panel");
-    const toggle = shadow.getElementById("togglePanel");
-    const grid = shadow.getElementById("grid");
-    const search = shadow.getElementById("search");
-    const count = shadow.getElementById("count");
-    const off = shadow.getElementById("off");
+    const panel =
+        shadow.getElementById("panel");
+
+    const toggle =
+        shadow.getElementById("togglePanel");
+
+    const grid =
+        shadow.getElementById("grid");
+
+    const search =
+        shadow.getElementById("search");
+
+    const count =
+        shadow.getElementById("count");
+
+    const off =
+        shadow.getElementById("off");
 
     let selected = "galaxy";
+
     let enabled = true;
+
     let favorites = [];
+
     let filter = "all";
 
-    const themes = Object.entries(AntigravityThemes)
-        .sort((a, b) => a[1].name.localeCompare(b[1].name));
+    let language =
+        ASCIITranslations.getDefaultLanguage();
 
-    // Renderizar solo las vistas previas visibles.
+    const t = key =>
+        ASCIITranslations.translate(
+            key,
+            language
+        );
+
+    const themes =
+        Object.entries(AntigravityThemes)
+            .sort((a, b) =>
+                a[1].name.localeCompare(
+                    b[1].name
+                )
+            );
+
+    // Aplicar idioma seleccionado
+
+    function applyLanguage() {
+
+        host.lang = language;
+
+        toggle.textContent =
+            t("gallery");
+
+        panel.querySelector("h2").textContent =
+            t(
+                panel.classList.contains("settings-open")
+                    ? "settings"
+                    : "gallery"
+            );
+
+        shadow.getElementById("random")
+            .textContent = t("random");
+
+        shadow.getElementById("close")
+            .setAttribute(
+                "aria-label",
+                t("closeGallery")
+            );
+
+        shadow.querySelector(".subtitle")
+            .textContent = t("gallerySubtitle");
+
+        search.placeholder =
+            t("search");
+
+        search.setAttribute(
+            "aria-label",
+            t("search")
+        );
+
+        shadow.querySelectorAll(".filter")
+            .forEach(button => {
+
+                button.textContent =
+                    t(button.dataset.filter);
+            });
+
+        count.textContent =
+            `${visibleThemes().length} ${t("available")}`;
+
+        grid.querySelectorAll(".card")
+            .forEach(card => {
+
+                const saved =
+                    favorites.includes(
+                        card.dataset.id
+                    );
+
+                card.querySelector(".favorite")
+                    .setAttribute(
+                        "aria-label",
+                        t(
+                            saved
+                                ? "removeFavorite"
+                                : "addFavorite"
+                        )
+                    );
+            });
+
+        updateSelection();
+    }
+
+    // Renderizar solamente las vistas previas visibles
 
     const observer = new IntersectionObserver(
+
         entries => {
+
             for (const entry of entries) {
+
                 if (!entry.isIntersecting) continue;
 
                 const canvas = entry.target;
-                const data = AntigravityThemes[canvas.dataset.id];
+
+                const data =
+                    AntigravityThemes[
+                        canvas.dataset.id
+                    ];
 
                 if (data && !panel.hidden) {
+
                     try {
+
                         drawAsciiScene(
+
                             canvas.getContext("2d"),
+
                             canvas.width,
+
                             canvas.height,
+
                             data,
+
                             5,
+
                             1,
-                            { l: 0, r: 0, t: 0 },
+
+                            {
+                                l: 0,
+                                r: 0,
+                                t: 0
+                            },
+
                             {
                                 glyphs: "ascii",
                                 scale: "fine"
@@ -318,136 +453,240 @@
                         observer.unobserve(canvas);
 
                     } catch (error) {
-                        console.warn("Error de vista previa:", error);
+
+                        console.warn(
+                            "ASCII preview error:",
+                            error
+                        );
+
                         observer.unobserve(canvas);
                     }
                 }
             }
         },
-        { root: panel, rootMargin: "80px" }
+
+        {
+            root: panel,
+            rootMargin: "80px"
+        }
     );
 
+    // Seleccionar fondo
+
     function selectTheme(id) {
+
         selected = id;
+
         enabled = true;
 
         chrome.storage.local.set({
+
             theme: id,
+
             enabled: true
         });
 
         updateSelection();
     }
 
+    // Actualizar seleccion
+
     function updateSelection() {
-        grid.querySelectorAll(".card").forEach(card => {
-            const active = enabled && card.dataset.id === selected;
 
-            card.classList.toggle("selected", active);
+        grid.querySelectorAll(".card")
+            .forEach(card => {
 
-            card.querySelector(".choose")
-                .setAttribute("aria-pressed", String(active));
-        });
+                const active =
+                    enabled &&
+                    card.dataset.id === selected;
 
-        off.textContent = enabled
-            ? "Desactivar fondo"
-            : "Activar fondo";
+                card.classList.toggle(
+                    "selected",
+                    active
+                );
+
+                card.querySelector(".choose")
+                    .setAttribute(
+                        "aria-pressed",
+                        String(active)
+                    );
+            });
+
+        off.textContent =
+            enabled
+                ? t("turnOff")
+                : t("turnOn");
     }
+
+    // Filtrar temas disponibles
 
     function visibleThemes() {
 
-    const query = search.value.trim().toLowerCase();
+        const query =
+            search.value.trim().toLowerCase();
 
-    return themes.filter(([id, data]) => {
+        return themes.filter(([id, data]) => {
 
-        const matchesSearch =
-            data.name.toLowerCase().includes(query);
+            const matchesSearch =
+                data.name.toLowerCase()
+                    .includes(query);
 
-        let matchesFilter = true;
+            let matchesFilter = true;
 
-        if (filter === "dark") {
-            matchesFilter = !data.light;
-        }
+            if (filter === "dark") {
 
-        if (filter === "light") {
-            matchesFilter = Boolean(data.light);
-        }
+                matchesFilter =
+                    !data.light;
+            }
 
-        if (filter === "favorites") {
-            matchesFilter = favorites.includes(id);
-        }
+            if (filter === "light") {
 
-        return matchesSearch && matchesFilter;
-    });
-}
+                matchesFilter =
+                    Boolean(data.light);
+            }
+
+            if (filter === "favorites") {
+
+                matchesFilter =
+                    favorites.includes(id);
+            }
+
+            return matchesSearch &&
+                   matchesFilter;
+        });
+    }
+
+    // Renderizar galeria
 
     function renderGallery() {
+
         observer.disconnect();
+
         grid.replaceChildren();
 
-        const results = visibleThemes();
+        const results =
+            visibleThemes();
 
         count.textContent =
-            `${results.length} fondos disponibles`;
+            `${results.length} ${t("available")}`;
 
         for (const [id, data] of results) {
-            const card = document.createElement("div");
+
+            const card =
+                document.createElement("div");
+
             card.className = "card";
+
             card.dataset.id = id;
 
-            const choose = document.createElement("button");
+            const choose =
+                document.createElement("button");
+
             choose.className = "choose";
 
-            const canvas = document.createElement("canvas");
+            const canvas =
+                document.createElement("canvas");
+
             canvas.width = 240;
+
             canvas.height = 135;
+
             canvas.dataset.id = id;
 
-            const name = document.createElement("span");
+            const name =
+                document.createElement("span");
+
             name.className = "name";
+
             name.textContent = data.name;
 
-            const favorite = document.createElement("button");
+            const favorite =
+                document.createElement("button");
+
             favorite.className = "favorite";
 
             function updateFavorite() {
-                const saved = favorites.includes(id);
 
-                favorite.textContent = saved ? "♥" : "♡";
-                favorite.classList.toggle("saved", saved);
-                favorite.setAttribute(
-                    "aria-label",
-                    saved ? "Quitar de favoritos" : "Añadir a favoritos"
+                const saved =
+                    favorites.includes(id);
+
+                favorite.textContent =
+                    saved ? "♥" : "♡";
+
+                favorite.classList.toggle(
+                    "saved",
+                    saved
                 );
-                favorite.setAttribute("aria-pressed", String(saved));
+
+                favorite.setAttribute(
+
+                    "aria-label",
+
+                    t(
+                        saved
+                            ? "removeFavorite"
+                            : "addFavorite"
+                    )
+                );
+
+                favorite.setAttribute(
+                    "aria-pressed",
+                    String(saved)
+                );
             }
 
-            choose.addEventListener("click", () => {
-                selectTheme(id);
-            });
+            choose.addEventListener(
+                "click",
+                () => {
 
-            favorite.addEventListener("click", () => {
-                if (favorites.includes(id)) {
-                    favorites = favorites.filter(item => item !== id);
-                } else {
-                    favorites.push(id);
+                    selectTheme(id);
                 }
+            );
 
-                chrome.storage.local.set({
-                    asciiFavorites: favorites
-                });
+            favorite.addEventListener(
+                "click",
+                () => {
 
-                if (filter === "favorites") {
-                    renderGallery();
-                } else {
-                    updateFavorite();
+                    if (favorites.includes(id)) {
+
+                        favorites =
+                            favorites.filter(
+                                item => item !== id
+                            );
+
+                    } else {
+
+                        favorites.push(id);
+                    }
+
+                    chrome.storage.local.set({
+
+                        asciiFavorites: favorites
+                    });
+
+                    if (filter === "favorites") {
+
+                        renderGallery();
+
+                    } else {
+
+                        updateFavorite();
+                    }
                 }
-            });
+            );
 
             updateFavorite();
 
-            choose.append(canvas, name);
-            card.append(choose, favorite);
+            choose.append(
+                canvas,
+                name
+            );
+
+            card.append(
+                choose,
+                favorite
+            );
+
             grid.appendChild(card);
 
             observer.observe(canvas);
@@ -456,112 +695,253 @@
         updateSelection();
     }
 
+    // Cerrar panel
+
     function closePanel() {
+
         panel.hidden = true;
-        toggle.setAttribute("aria-expanded", "false");
+
+        toggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
         observer.disconnect();
     }
 
-    toggle.addEventListener("click", () => {
-        if (!panel.hidden) {
-            closePanel();
-            return;
-        }
+    // Abrir panel
 
-        panel.hidden = false;
-        toggle.setAttribute("aria-expanded", "true");
+    toggle.addEventListener(
+        "click",
+        () => {
 
-        renderGallery();
-        search.focus();
-    });
+            if (!panel.hidden) {
 
-    shadow.getElementById("close")
-        .addEventListener("click", closePanel);
+                closePanel();
 
-    search.addEventListener("input", renderGallery);
+                return;
+            }
 
-    shadow.querySelectorAll(".filter").forEach(button => {
-        button.addEventListener("click", () => {
-            filter = button.dataset.filter;
+            panel.hidden = false;
 
-            shadow.querySelectorAll(".filter").forEach(item => {
-                item.classList.toggle("active", item === button);
-            });
+            toggle.setAttribute(
+                "aria-expanded",
+                "true"
+            );
 
             renderGallery();
+
+            search.focus();
+        }
+    );
+
+    shadow.getElementById("close")
+        .addEventListener(
+            "click",
+            closePanel
+        );
+
+    // Buscador
+
+    search.addEventListener(
+        "input",
+        renderGallery
+    );
+
+    // Filtros
+
+    shadow.querySelectorAll(".filter")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    filter =
+                        button.dataset.filter;
+
+                    shadow.querySelectorAll(".filter")
+                        .forEach(item => {
+
+                            item.classList.toggle(
+                                "active",
+                                item === button
+                            );
+                        });
+
+                    renderGallery();
+                }
+            );
         });
-    });
+
+    // Tema aleatorio
 
     shadow.getElementById("random")
-        .addEventListener("click", () => {
-            const results = visibleThemes();
+        .addEventListener(
+            "click",
+            () => {
 
-            if (!results.length) return;
+                const results =
+                    visibleThemes();
 
-            const others = results.filter(([id]) => id !== selected);
-            const pool = others.length ? others : results;
+                if (!results.length) return;
 
-            const index = Math.floor(Math.random() * pool.length);
+                const others =
+                    results.filter(
+                        ([id]) => id !== selected
+                    );
 
-            selectTheme(pool[index][0]);
-        });
+                const pool =
+                    others.length
+                        ? others
+                        : results;
 
-    off.addEventListener("click", () => {
-        enabled = !enabled;
+                const index =
+                    Math.floor(
+                        Math.random() * pool.length
+                    );
 
-        chrome.storage.local.set({ enabled });
+                selectTheme(
+                    pool[index][0]
+                );
+            }
+        );
 
-        updateSelection();
-    });
+    // Activar o desactivar fondo
+
+    off.addEventListener(
+        "click",
+        () => {
+
+            enabled = !enabled;
+
+            chrome.storage.local.set({
+
+                enabled
+            });
+
+            updateSelection();
+        }
+    );
+
+    // Recuperar preferencias
 
     chrome.storage.local.get({
+
         theme: "galaxy",
+
         enabled: true,
-        asciiFavorites: []
+
+        asciiFavorites: [],
+
+        language:
+            ASCIITranslations.getDefaultLanguage()
+
     }, settings => {
-        selected = settings.theme;
-        enabled = settings.enabled;
-        favorites = settings.asciiFavorites;
 
-        if (!panel.hidden) renderGallery();
-    });
+        selected =
+            settings.theme;
 
-    chrome.storage.onChanged.addListener((changes, area) => {
-        if (area !== "local") return;
+        enabled =
+            settings.enabled;
 
-        if (changes.theme) {
-            selected = changes.theme.newValue;
-        }
+        favorites =
+            settings.asciiFavorites;
 
-        if (changes.enabled) {
-            enabled = changes.enabled.newValue;
-        }
+        language =
+            ASCIITranslations.normalizeLanguage(
+                settings.language
+            );
 
-        if (changes.asciiFavorites) {
-            favorites = changes.asciiFavorites.newValue || [];
-        }
+        applyLanguage();
 
-        updateSelection();
-    });
+        if (!panel.hidden) {
 
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !panel.hidden) {
-            closePanel();
+            renderGallery();
         }
     });
 
-    document.addEventListener("pointerdown", event => {
-        if (!panel.hidden && !event.composedPath().includes(host)) {
-            closePanel();
-        }
-    });
+    // Sincronizar preferencias
 
+    chrome.storage.onChanged.addListener(
+        (changes, area) => {
+
+            if (area !== "local") return;
+
+            if (changes.theme) {
+
+                selected =
+                    changes.theme.newValue;
+            }
+
+            if (changes.enabled) {
+
+                enabled =
+                    changes.enabled.newValue;
+            }
+
+            if (changes.asciiFavorites) {
+
+                favorites =
+                    changes.asciiFavorites.newValue ||
+                    [];
+            }
+
+            if (changes.language) {
+
+                language =
+                    ASCIITranslations.normalizeLanguage(
+                        changes.language.newValue
+                    );
+
+                applyLanguage();
+
+            } else {
+
+                updateSelection();
+            }
+        }
+    );
+
+    // Cerrar con Escape
+
+    document.addEventListener(
+        "keydown",
+        event => {
+
+            if (
+                event.key === "Escape" &&
+                !panel.hidden
+            ) {
+
+                closePanel();
+            }
+        }
+    );
+
+    // Cerrar al pulsar fuera
+
+    document.addEventListener(
+        "pointerdown",
+        event => {
+
+            if (
+                !panel.hidden &&
+                !event.composedPath().includes(host)
+            ) {
+
+                closePanel();
+            }
+        }
+    );
 
     // Colores adaptativos de la galeria
 
-    const adaptiveStyle = document.createElement("style");
+    const adaptiveStyle =
+        document.createElement("style");
 
     adaptiveStyle.textContent = `
+
         button,
         .name,
         .choose,
@@ -647,6 +1027,3 @@
     shadow.appendChild(adaptiveStyle);
 
 })();
-
-
-
