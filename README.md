@@ -128,6 +128,27 @@ más personal, inmersiva y visualmente atractiva.
 - Preferencias almacenadas localmente.
 - Renderizado local de los fondos.
 
+## Screenshots / Capturas
+
+### Dark themes
+
+| Mars | Earth |
+|---|---|
+| ![Mars](assets/screenshots/mars.png) | ![Earth](assets/screenshots/earth.png) |
+
+### Light themes
+
+| Sakura | Alpine |
+|---|---|
+| ![Sakura](assets/screenshots/sakura.png) | ![Alpine](assets/screenshots/alpine.png) |
+
+### Customization
+
+<div align="center">
+  <img src="assets/screenshots/settings.png" width="45%">
+  <img src="assets/screenshots/popup.png" width="38%">
+</div>
+
 ### Rendimiento
 
 Selecciona el perfil que mejor se adapte
