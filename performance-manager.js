@@ -1,6 +1,7 @@
 
 // ChatGPT ASCII Wallpapers
 // Gestor de rendimiento - Version 0.4.0
+// Resolucion dinamica y perfiles de rendimiento
 
 const ASCIIPerformance = (() => {
 
@@ -12,21 +13,24 @@ const ASCIIPerformance = (() => {
             name: "Ahorro de bateria",
             fps: 15,
             previewFPS: 0,
-            maxBlur: 4
+            maxBlur: 4,
+            renderScale: 0.5
         }),
 
         balanced: Object.freeze({
             name: "Equilibrado",
             fps: 30,
             previewFPS: 15,
-            maxBlur: 12
+            maxBlur: 12,
+            renderScale: 0.75
         }),
 
         max: Object.freeze({
             name: "Maximo rendimiento",
             fps: 60,
             previewFPS: 30,
-            maxBlur: 30
+            maxBlur: 30,
+            renderScale: 1
         })
 
     });
@@ -39,8 +43,6 @@ const ASCIIPerformance = (() => {
         "(prefers-reduced-motion: reduce)"
     );
 
-    // Obtener el perfil actual
-
     function getProfile() {
         return profiles[currentMode];
     }
@@ -49,15 +51,15 @@ const ASCIIPerformance = (() => {
         return currentMode;
     }
 
-    // Notificar a los modulos
-
     function notify() {
 
         for (const listener of listeners) {
 
             try {
                 listener(getProfile(), currentMode);
+
             } catch (error) {
+
                 console.warn(
                     "ASCII Performance:",
                     error
@@ -65,8 +67,6 @@ const ASCIIPerformance = (() => {
             }
         }
     }
-
-    // Actualizar el perfil local
 
     function applyMode(mode) {
 
@@ -82,8 +82,6 @@ const ASCIIPerformance = (() => {
         notify();
     }
 
-    // Cambiar y guardar el perfil
-
     function setMode(mode) {
 
         if (!Object.hasOwn(profiles, mode)) return;
@@ -94,8 +92,6 @@ const ASCIIPerformance = (() => {
             performanceMode: mode
         });
     }
-
-    // Obtener limites de fotogramas
 
     function getFPS() {
 
@@ -111,7 +107,12 @@ const ASCIIPerformance = (() => {
         return getProfile().previewFPS;
     }
 
-    // Limitar el desenfoque Glass
+    // Obtener resolucion interna del lienzo
+
+    function getRenderScale() {
+
+        return getProfile().renderScale;
+    }
 
     function getBlur(requestedBlur) {
 
@@ -121,8 +122,6 @@ const ASCIIPerformance = (() => {
         );
     }
 
-    // Comprobar visibilidad de la pagina
-
     function shouldAnimate() {
 
         return (
@@ -130,8 +129,6 @@ const ASCIIPerformance = (() => {
             !reducedMotion.matches
         );
     }
-
-    // Suscripcion de otros modulos
 
     function subscribe(listener) {
 
@@ -142,16 +139,12 @@ const ASCIIPerformance = (() => {
         };
     }
 
-    // Recuperar configuracion guardada
-
     chrome.storage.local.get({
         performanceMode: "balanced"
     }, saved => {
 
         applyMode(saved.performanceMode);
     });
-
-    // Sincronizar cambios de configuracion
 
     chrome.storage.onChanged.addListener(
         (changes, area) => {
@@ -183,10 +176,10 @@ const ASCIIPerformance = (() => {
         setMode,
         getFPS,
         getPreviewFPS,
+        getRenderScale,
         getBlur,
         shouldAnimate,
         subscribe
     });
 
 })();
-

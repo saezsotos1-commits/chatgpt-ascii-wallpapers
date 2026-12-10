@@ -1,20 +1,31 @@
 
 // ChatGPT ASCII Wallpapers
 // Version 0.4.0
-// Motor grafico con perfiles de rendimiento
+// Motor grafico optimizado
 // Licencia original: LICENSE-ANTIGRAVITY
 
 (() => {
+
     "use strict";
 
     if (document.getElementById("ascii-wallpaper")) return;
 
     const canvas = document.createElement("canvas");
+
     canvas.id = "ascii-wallpaper";
+
+    canvas.style.width = "100vw";
+    canvas.style.height = "100vh";
 
     document.body.prepend(canvas);
 
     const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+        canvas.remove();
+        return;
+    }
+
     const characters = " .:-=+*#%@";
 
     const defaults = {
@@ -33,21 +44,83 @@
     let animationId = null;
     let ready = false;
 
-    // Ajustar el fondo al tamano de la pantalla
+    let renderedFrames = 0;
+    let totalRenderTime = 0;
+    let statsStart = performance.now();
 
-    function resize() {
+    // Reiniciar estadisticas
 
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+    function resetStats() {
 
-        if (ready) {
-            restartAnimation();
+        renderedFrames = 0;
+        totalRenderTime = 0;
+        statsStart = performance.now();
+
+        canvas.dataset.fps = "0";
+        canvas.dataset.renderMs = "0";
+    }
+
+    // Actualizar estadisticas
+
+    function updateStats(renderTime) {
+
+        renderedFrames++;
+        totalRenderTime += renderTime;
+
+        const now = performance.now();
+        const elapsed = now - statsStart;
+
+        if (elapsed >= 1000) {
+
+            const fps =
+                renderedFrames * 1000 / elapsed;
+
+            const averageRender =
+                totalRenderTime / renderedFrames;
+
+            canvas.dataset.fps =
+                fps.toFixed(1);
+
+            canvas.dataset.renderMs =
+                averageRender.toFixed(2);
+
+            renderedFrames = 0;
+            totalRenderTime = 0;
+            statsStart = now;
         }
     }
 
-    window.addEventListener("resize", resize);
+    // Resolucion dinamica
 
-    resize();
+    function resize() {
+
+        const scale =
+            ASCIIPerformance.getRenderScale();
+
+        const width = Math.max(
+            1,
+            Math.round(window.innerWidth * scale)
+        );
+
+        const height = Math.max(
+            1,
+            Math.round(window.innerHeight * scale)
+        );
+
+        if (canvas.width !== width) {
+            canvas.width = width;
+        }
+
+        if (canvas.height !== height) {
+            canvas.height = height;
+        }
+
+        canvas.dataset.renderScale =
+            String(scale);
+
+        canvas.dataset.resolution =
+            width + "x" + height;
+    }
 
     // Motor original de nuestra extension
 
@@ -55,27 +128,39 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        ctx.font = `${settings.fontSize}px monospace`;
+        const fontSize = Math.max(
+            8,
+            Number(settings.fontSize) || 12
+        );
 
-        const stepX = settings.fontSize * 0.65;
-        const stepY = settings.fontSize;
+        ctx.font = `${fontSize}px monospace`;
+
+        const stepX = fontSize * 0.65;
+        const stepY = fontSize;
+
+        const halfWidth = width / 2;
+        const halfHeight = height / 2;
 
         const scene =
             WallpaperScenes[settings.theme] ||
             WallpaperScenes.galaxy;
 
+        const isMatrix =
+            settings.theme === "matrix";
+
+        const intensity = settings.intensity;
+
         for (let y = 0; y < height; y += stepY) {
+
+            const ny = isMatrix
+                ? Math.floor(y / stepY)
+                : (y - halfHeight) / halfHeight;
 
             for (let x = 0; x < width; x += stepX) {
 
-                let nx = (x - width / 2) / (height / 2);
-                let ny = (y - height / 2) / (height / 2);
-
-                if (settings.theme === "matrix") {
-
-                    nx = Math.floor(x / stepX);
-                    ny = Math.floor(y / stepY);
-                }
+                const nx = isMatrix
+                    ? Math.floor(x / stepX)
+                    : (x - halfWidth) / halfHeight;
 
                 const result = scene(nx, ny, time);
 
@@ -90,8 +175,7 @@
 
                 if (index === 0) continue;
 
-                const opacity =
-                    value * settings.intensity;
+                const opacity = value * intensity;
 
                 ctx.fillStyle =
                     `hsla(${result.hue}, 80%, 65%, ${opacity})`;
@@ -136,7 +220,7 @@
         );
     }
 
-    // Dibujar el fotograma actual
+    // Dibujar fotograma
 
     function renderFrame() {
 
@@ -144,6 +228,8 @@
         const height = canvas.height;
 
         if (width <= 0 || height <= 0) return;
+
+        const start = performance.now();
 
         const originalTheme =
             AntigravityThemes[settings.theme];
@@ -160,9 +246,13 @@
 
             drawClassic(width, height);
         }
+
+        updateStats(
+            performance.now() - start
+        );
     }
 
-    // Comprobar si debemos animar
+    // Comprobar estado de animacion
 
     function canAnimate() {
 
@@ -189,7 +279,7 @@
         nextFrame = null;
     }
 
-    // Bucle principal con FPS dinamicos
+    // Bucle principal optimizado
 
     function draw(timestamp) {
 
@@ -202,20 +292,24 @@
             return;
         }
 
-        const fps = ASCIIPerformance.getFPS();
-        const frameInterval = 1000 / fps;
+        const fps =
+            ASCIIPerformance.getFPS();
+
+        const interval =
+            1000 / fps;
 
         if (
             nextFrame === null ||
             timestamp >= nextFrame - 0.5
         ) {
 
-            const delta = lastFrame !== null
-                ? Math.min(
-                    (timestamp - lastFrame) / 1000,
-                    0.1
-                )
-                : 0;
+            const delta =
+                lastFrame !== null
+                    ? Math.min(
+                        (timestamp - lastFrame) / 1000,
+                        0.1
+                    )
+                    : 0;
 
             lastFrame = timestamp;
 
@@ -225,23 +319,26 @@
 
             if (nextFrame === null) {
 
-                nextFrame = timestamp + frameInterval;
+                nextFrame =
+                    timestamp + interval;
 
             } else {
 
-                nextFrame += frameInterval;
+                nextFrame += interval;
 
                 if (nextFrame <= timestamp) {
+
                     nextFrame =
-                        timestamp + frameInterval;
+                        timestamp + interval;
                 }
             }
         }
 
-        animationId = requestAnimationFrame(draw);
+        animationId =
+            requestAnimationFrame(draw);
     }
 
-    // Iniciar la animacion
+    // Iniciar animacion
 
     function startAnimation() {
 
@@ -252,19 +349,37 @@
         lastFrame = null;
         nextFrame = null;
 
-        animationId = requestAnimationFrame(draw);
+        animationId =
+            requestAnimationFrame(draw);
     }
 
-    // Reiniciar segun las preferencias
+    // Reiniciar segun el perfil
 
     function restartAnimation() {
 
         stopAnimation();
 
-        startAnimation();
+        resetStats();
+
+        if (!ready || !settings.enabled) return;
+
+        if (document.hidden) return;
+
+        resize();
+
+        if (canAnimate()) {
+
+            startAnimation();
+
+        } else {
+
+            // Fondo estatico en movimiento reducido
+
+            renderFrame();
+        }
     }
 
-    // Actualizar preferencias visuales
+    // Actualizar preferencias
 
     function updateSettings() {
 
@@ -279,7 +394,14 @@
         restartAnimation();
     }
 
-    // Recuperar configuracion guardada
+    // Cambios de tamano de la ventana
+
+    window.addEventListener(
+        "resize",
+        restartAnimation
+    );
+
+    // Cargar preferencias guardadas
 
     chrome.storage.local.get(defaults, saved => {
 
@@ -321,7 +443,7 @@
         }
     );
 
-    // Reaccionar a los cambios de rendimiento
+    // Cambios de perfil de rendimiento
 
     ASCIIPerformance.subscribe(() => {
 
